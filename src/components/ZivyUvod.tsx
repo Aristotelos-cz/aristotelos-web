@@ -131,7 +131,6 @@ export default function ZivyUvod() {
     return () => clearInterval(tik)
   }, [pauza])
 
-  // Plán se „počítá“ po hodinách týdne, pak chvíli stojí hotový a začne znovu
   // Plán se „skládá“ den po dni, pak chvíli stojí hotový a začne znovu
   const krokPlanu = Math.min(42, Math.floor(t / 2.5) % 62)
   let naplanovano = 0
