@@ -154,7 +154,7 @@
   "/bezpecnost": [
     {
       "q": "Kde jsou naše data?",
-      "a": "Ve službě v datovém centru Českých Radiokomunikací (ČRa) v Česku, s úrovní Tier III a provozem podle ISO/IEC 27001. Nebo ve vaší vlastní infrastruktuře. Vyberete si při nasazení."
+      "a": "Ve službě v datovém centru Českých Radiokomunikací (ČRa) v Česku, s úrovní Tier III a provozem podle ISO/IEC 27001, a v šifrovaných zálohách ve dvou dalších lokalitách v Česku. Nebo ve vaší vlastní infrastruktuře. Vyberete si při nasazení."
     },
     {
       "q": "Můžeme AristoTelos provozovat ve vlastní infrastruktuře?",
