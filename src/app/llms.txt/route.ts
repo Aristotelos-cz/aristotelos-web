@@ -19,6 +19,7 @@ Klíčová fakta:
 - Úplný přehled více než 200 funkcí ve 21 oblastech: ${SITE_URL}/prehled-funkci
 - Pracovní právo nastavené pro Česko, Slovensko, Německo a Rakousko.
 - Certifikace ISO/IEC 27001:2022, každoroční penetrační testy, provoz v datovém centru ČRa (Tier III) nebo u zákazníka.
+- Ve službě šifrované zálohy nejméně jednou denně do dvou dalších lokalit v Česku, obnova ze zálohy se pravidelně zkouší.
 - Nasazení typicky 3 až 9 měsíců. Ceny se připravují na míru.
 - Kontakt: info@aristotelos.com, +420 606 337 182.
 
