@@ -10,7 +10,7 @@ Komunikuj česky, krátce a bez technického žargonu. Komentáře v kódu a dok
 ```bash
 npm test && npm run typecheck && npm run lint && npm run build   # vše musí projít před nahráním
 node scripts/kontrola-dokumentace.mjs                             # dokumentace proti kódu
-node scripts/kontrola-obrazovek.mjs http://localhost:3000        # rozvržení, 17 stránek × 11 oken (potřebuje Playwright)
+node scripts/kontrola-obrazovek.mjs http://localhost:3000        # rozvržení, 18 stránek × 11 oken (potřebuje Playwright)
 ```
 
 ## Kde co je

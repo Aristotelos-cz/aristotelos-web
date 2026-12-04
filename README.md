@@ -25,6 +25,7 @@ nejsou potřeba (formuláře pak žádosti jen vypíšou do konzole).
 | [Vzhled a rozvržení](docs/vzhled-a-rozvrzeni.md) | Pravidla první obrazovka a jedna část = jedna obrazovka, kontrola v 11 velikostech okna, snímky aplikace |
 | [Obsah a texty](docs/obsah-a-texty.md) | Slovník webu, pravidla pro tvrzení, časté otázky, kontaktní údaje |
 | [Přehled funkcí](docs/prehled-funkci.md) | Stránka `/prehled-funkci`: formát dat, kotvy, hledání |
+| [Varianta úvodní stránky](docs/varianta-uvodu.md) | Skrytá zkušební stránka `/varianta-uvodu` s živým řídicím panelem a postup, až se schválí |
 | [Kalkulačky úspor](docs/kalkulacky.md) | Adresy, kód a postup při změně čísel |
 | [Formuláře a e-maily](docs/formulare-a-emaily.md) | Shrnutí v PDF, business case, ochrana proti zneužití, nastavení Microsoft 365 |
 | [Nasazení a kontroly](docs/nasazeni-a-kontroly.md) | GitHub a Vercel, proměnné prostředí, indexování, kontroly a pořadí commitů |
