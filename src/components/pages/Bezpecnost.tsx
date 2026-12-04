@@ -1,5 +1,6 @@
 // Vygenerováno z návrhu na plátně (Bezpecnost.dc.html). Úpravy obsahu dělejte zde nebo později v Sanity.
 import Link from 'next/link'
+import ZalohyDat from '@/components/ZalohyDat'
 
 export default function BezpecnostPage() {
   return (
@@ -183,7 +184,8 @@ export default function BezpecnostPage() {
 </div>
 </section>
 
-<section style={{ padding: "104px 0", background: "#FFFFFF" }}>
+<ZalohyDat />
+<section style={{ padding: "104px 0", background: "#F5F8FA", borderBottom: "1px solid #E3E8ED" }}>
 <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px", display: "flex", flexDirection: "column", gap: "clamp(20px, 4.2vh, 48px)" }}>
 <div style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "760px" }}>
 <div style={{ display: "flex", alignItems: "center", gap: "12px", fontFamily: "'IBM Plex Mono', Menlo, monospace", fontSize: "13px", letterSpacing: "0.08em", textTransform: "uppercase", color: "#4A5866" }}>
@@ -214,14 +216,14 @@ export default function BezpecnostPage() {
 </div>
 </section>
 
-<section aria-labelledby="s-faq" style={{ padding: "104px 0", background: "#F5F8FA" }}>
+<section aria-labelledby="s-faq" style={{ padding: "104px 0", background: "#FFFFFF" }}>
 <div style={{ maxWidth: "880px", margin: "0 auto", padding: "0 24px", display: "flex", flexDirection: "column", gap: "32px" }}>
 <h2 id="s-faq" style={{ margin: "0", fontSize: "clamp(1.7rem, min(3.2vw, 5.2vh), 2.8rem)", lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700", textWrap: "balance" }}>Časté otázky k bezpečnosti</h2>
 <div className="faq-mrizka" style={{ display: "flex", flexDirection: "column", borderTop: "1px solid #D5DEE6" }}>
 <details open style={{ borderBottom: "1px solid #D5DEE6", padding: "clamp(8px, 1.4vh, 14px) 0" }}>
 <summary style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "24px", minHeight: "44px", fontWeight: "600", fontSize: "1.12rem" }}>Kde jsou naše data?<span aria-hidden="true" style={{ fontFamily: "'IBM Plex Mono', Menlo, monospace", color: "#006E99", fontSize: "20px" }}>+</span>
 </summary>
-<p style={{ margin: "6px 0 8px", color: "#33424F", maxWidth: "44em" }}>Ve službě v datovém centru Českých Radiokomunikací (ČRa) v Česku, s úrovní Tier III a provozem podle ISO/IEC 27001. Nebo ve vaší vlastní infrastruktuře. Vyberete si při nasazení.</p>
+<p style={{ margin: "6px 0 8px", color: "#33424F", maxWidth: "44em" }}>Ve službě v datovém centru Českých Radiokomunikací (ČRa) v Česku, s úrovní Tier III a provozem podle ISO/IEC 27001, a v šifrovaných zálohách ve dvou dalších lokalitách v Česku. Nebo ve vaší vlastní infrastruktuře. Vyberete si při nasazení.</p>
 </details>
 <details style={{ borderBottom: "1px solid #D5DEE6", padding: "clamp(8px, 1.4vh, 14px) 0" }}>
 <summary style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "24px", minHeight: "44px", fontWeight: "600", fontSize: "1.12rem" }}>Můžeme AristoTelos provozovat ve vlastní infrastruktuře?<span aria-hidden="true" style={{ fontFamily: "'IBM Plex Mono', Menlo, monospace", color: "#006E99", fontSize: "20px" }}>+</span>
