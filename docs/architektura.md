@@ -1,6 +1,6 @@
 # Architektura
 
-Web je Next.js 16 (App Router) s Reactem 19 na Vercelu. Všech 17 stránek se vygeneruje staticky při sestavení,
+Web je Next.js 16 (App Router) s Reactem 19 na Vercelu. Všech 18 stránek se vygeneruje staticky při sestavení,
 na serveru běží jen dvě API pro formuláře kalkulaček. Obsah je zatím v kódu a v JSON souborech, napojení na Sanity
 je v plánu (proměnné jsou připravené v `.env.example`, kód je zatím nepoužívá).
 
@@ -17,6 +17,7 @@ je v plánu (proměnné jsou připravené v `.env.example`, kód je zatím nepou
 | `src/components/JsonLd.tsx` | Vložení strukturovaných dat (schema.org) do stránky |
 | `src/components/KalkulackaInteraktivni.tsx`, `PrepinacOboru.tsx` | Kalkulačky úspor, viz [kalkulacky.md](kalkulacky.md) |
 | `src/components/PrehledFunkciSeznam.tsx` | Hledání a katalog na stránce Přehled funkcí, viz [prehled-funkci.md](prehled-funkci.md) |
+| `src/components/ZivyUvod.tsx`, `src/components/pages/MainVarianta.tsx` | Zkušební varianta úvodní stránky s živým řídicím panelem, viz [varianta-uvodu.md](varianta-uvodu.md) |
 | `src/content/faq.json` | Časté otázky podle adresy stránky |
 | `src/content/prehled-funkci.json` | Katalog funkcí: fáze, oblasti, funkce, role |
 | `src/lib/odhadUspor.ts` | Výpočet a nastavení kalkulaček, sdílí ho stránka i server |
@@ -53,7 +54,7 @@ Postup pro novou stránku:
 5. Časté otázky: záznam v `faq.json` pod adresou stránky, viz [obsah-a-texty.md](obsah-a-texty.md#časté-otázky).
 6. Kontroly z [nasazeni-a-kontroly.md](nasazeni-a-kontroly.md#kontroly-před-nahráním).
 
-Stránka, která nemá být ve vyhledávačích (dnes jen Ochrana osobních údajů), dostane v `PAGES` `noindex: true`:
+Stránka, která nemá být ve vyhledávačích (dnes Ochrana osobních údajů a zkušební `/varianta-uvodu`), dostane v `PAGES` `noindex: true`:
 vypadne z mapy webu i z `llms.txt` a má značku noindex.
 
 ## Vyhledávače a AI asistenti
