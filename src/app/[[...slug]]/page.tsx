@@ -5,6 +5,7 @@ import JsonLd from '@/components/JsonLd'
 import { INDEXABLE, PAGES, SITE_URL } from '@/lib/site'
 import faq from '@/content/faq.json'
 import MainPage from '@/components/pages/Main'
+import MainVariantaPage from '@/components/pages/MainVarianta'
 import FunkcePage from '@/components/pages/Funkce'
 import PrehledFunkciPage from '@/components/pages/PrehledFunkci'
 import MobilniAplikacePage from '@/components/pages/MobilniAplikace'
@@ -41,6 +42,7 @@ const COMPONENTS: Record<string, ComponentType> = {
   '/kalkulacka-uspor/kontaktni-centrum': KalkulackaKontaktniCentrumPage,
   '/kalkulacka-uspor/retail': KalkulackaRetailPage,
   '/ochrana-osobnich-udaju': OchranaUdajuPage,
+  '/varianta-uvodu': MainVariantaPage,
 }
 
 type Props = { params: Promise<{ slug?: string[] }> }
