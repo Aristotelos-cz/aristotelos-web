@@ -432,3 +432,89 @@ main > section.pf-sekce > * { zoom: 1 !important; }
 }
 @media (max-width: 700px) { .pf-vysledky-seznam { column-count: 1; } }
 @media (prefers-reduced-motion: reduce) { .pf-zalozka { transition: none; } }
+
+/* Varianta úvodní stránky (/varianta-uvodu, src/components/ZivyUvod.tsx, docs/varianta-uvodu.md):
+   živý úvod se sítí vstupy → AristoTelos → výstupy a řídicí panel plánovače. Úvod používá třídy hero-*
+   úvodní stránky, tady je jen to navíc. Pohyb se zastaví třídou zv-pauza (tlačítko „Pozastavit ukázku“). */
+.zv-uvod { background-color: #F5F8FA; background-image: linear-gradient(#E3EAF0 1px, transparent 1px), linear-gradient(90deg, #E3EAF0 1px, transparent 1px); background-size: 32px 32px; border-bottom: 1px solid #E3E8ED; }
+.zv-paska { overflow: hidden; margin-bottom: auto; border-bottom: 1px solid #E3E8ED; background: rgba(255, 255, 255, 0.75); }
+.zv-jizda { display: flex; width: max-content; padding: 8px 0; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5866; white-space: nowrap; animation: zv-jizda 38s linear infinite; }
+.zv-jizda > span { display: flex; gap: 36px; padding-right: 36px; }
+.zv-cisla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #DCE3E9; border: 1px solid #DCE3E9; border-radius: 12px; overflow: hidden; }
+.zv-cisla > div { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; background: #FFFFFF; }
+.zv-cisla strong { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 1.45rem; font-weight: 600; color: #0E1A24; }
+.zv-cisla span { font-size: 14px; color: #4A5866; }
+.zv-panel { min-width: 0; background: #FFFFFF; border: 1px solid #D5DEE6; border-radius: 16px; overflow: hidden; box-shadow: 0 28px 56px -28px rgba(14, 26, 36, 0.28); }
+.zv-panel-hlava { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; padding: 10px 16px; border-bottom: 1px solid #E3E8ED; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5866; }
+.zv-popisky { display: flex; justify-content: space-between; gap: 16px; padding: 0 0 8px; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; }
+.zv-popisky > div { display: flex; align-items: baseline; gap: 8px; }
+.zv-popisky small { font-family: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0; color: #4A5866; }
+.zv-sit { padding: 12px 14px 14px; background: #FBFCFD; }
+.zv-sit-mrizka { display: grid; grid-template-columns: minmax(0, 1fr) clamp(84px, 19%, 124px) minmax(0, 1fr); }
+.zv-nadpis-seznamu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.zv-vstupy, .zv-vystupy { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); height: 100%; }
+.zv-vstupy { grid-template-rows: repeat(6, 1fr); }
+.zv-vystupy { grid-template-rows: repeat(5, 1fr); }
+.zv-vstupy li, .zv-vystupy li { display: flex; align-items: center; padding: 3px 0; }
+.zv-vstupy li > div, .zv-vystupy li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 6px 10px; background: #FFFFFF; border: 1px solid #DCE3E9; border-radius: 8px; }
+.zv-vystupy li > div { border-color: #F3C6B3; }
+.zv-vstupy strong, .zv-vystupy strong { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; line-height: 1.25; color: #0E1A24; }
+.zv-vstupy span:not(.zv-tecka), .zv-vystupy span { font-size: 12px; line-height: 1.35; color: #4A5866; }
+.zv-vystupy em { margin-left: auto; font-style: normal; font-weight: 400; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px; color: #0B6B52; white-space: nowrap; }
+.zv-tecka { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+.zv-stred { position: relative; min-height: 120px; }
+.zv-proudy { position: absolute; inset: 0; width: 100%; height: 100%; }
+.zv-jadro { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.zv-jadro svg { position: absolute; left: 50%; top: 50%; width: 140px; height: 140px; transform: translate(-50%, -58%); }
+.zv-jadro-nazev { position: relative; padding: 4px 8px; background: #FFFFFF; border: 1px solid #FF6633; border-radius: 6px; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 12px; color: #0E1A24; }
+.zv-jadro small { position: relative; width: 84px; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 9.5px; line-height: 1.3; letter-spacing: 0.04em; text-align: center; text-transform: uppercase; color: #4A5866; }
+.zv-log-kratky { display: flex; flex-direction: column; gap: 5px; padding: 8px 16px 12px; border-top: 1px solid #E3E8ED; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 12px; color: #33424F; }
+.zv-log-kratky > div, .zv-log > div { display: grid; grid-template-columns: 62px 84px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.zv-log-kratky > div > span:last-child, .zv-log > div > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zv-karty { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.8vh, 16px); }
+.zv-graf { display: block; width: 100%; height: clamp(60px, 12vh, 140px); }
+.zv-osa { display: grid; grid-template-columns: 42px repeat(7, minmax(0, 1fr)); gap: 3px 4px; align-items: center; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11px; color: #5B6B78; }
+.zv-osa-bunka { position: relative; height: clamp(9px, 1.5vh, 16px); border-radius: 3px; background: #EEF2F5; }
+.zv-osa-smena { position: absolute; top: 2px; bottom: 2px; border-radius: 2px; transform-origin: left; animation: zv-rust 0.5s ease-out both; }
+.zv-osa-znak { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); font-size: 10px; line-height: 1; }
+.zv-log { display: flex; flex-direction: column; gap: clamp(3px, 0.8vh, 7px); font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 12px; color: #33424F; }
+.zv-pravidla > div { display: flex; justify-content: space-between; gap: 12px; padding: clamp(2px, 0.6vh, 8px) 0; border-bottom: 1px solid #E3E8ED; font-size: 14.5px; }
+.zv-popis { margin: 0; font-size: 14px; color: #4A5866; }
+.zv-provoz { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.zv-provoz strong { display: block; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 1.55rem; font-weight: 500; color: #0E1A24; }
+.zv-provoz span { display: block; font-size: 13px; color: #4A5866; }
+@media (min-width: 1001px) and (max-height: 760px) {
+  .zv-popisky small, .zv-popis { display: none; }
+  .zv-vstupy span:not(.zv-tecka), .zv-vystupy span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .zv-vstupy li, .zv-vystupy li { padding: 2px 0; }
+  .zv-log > div:nth-child(n+6) { display: none; }
+}
+@media (min-width: 1001px) { .zv-mrizka { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.3fr); } }
+@media (min-width: 1001px) and (max-height: 899px) { .zv-log-kratky { display: none; } }
+@media (min-width: 1001px) and (max-width: 1199px) { .zv-pocitadlo { display: none; } }
+@media (min-width: 1001px) and (max-height: 800px) { .zv-cisla { display: none; } }
+@media (min-width: 1001px) and (max-height: 680px) { .zv-vstupy li > div, .zv-vystupy li > div { padding: 4px 9px; } }
+@media (max-width: 1000px) { .zv-karty { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .zv-karty { grid-template-columns: minmax(0, 1fr); }
+  .zv-popisky, .zv-proudy { display: none; }
+  .zv-sit-mrizka { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .zv-nadpis-seznamu { position: static; width: auto; height: auto; overflow: visible; clip: auto; margin: 0 0 6px; font-weight: 600; }
+  .zv-vstupy, .zv-vystupy { grid-template-rows: none; }
+  .zv-stred { min-height: 110px; }
+}
+@media (max-width: 480px) { .zv-cisla > div { padding: 10px; } .zv-cisla strong { font-size: 1.15rem; } .zv-cisla span { font-size: 12.5px; } }
+@keyframes zv-tok { to { stroke-dashoffset: -240; } }
+@keyframes zv-jizda { to { transform: translateX(-50%); } }
+@keyframes zv-puls { 50% { opacity: 0.35; } }
+@keyframes zv-ted { to { transform: translateX(300px); } }
+@keyframes zv-otoc { to { transform: rotate(360deg); } }
+@keyframes zv-rust { from { transform: scaleX(0); } }
+.zv-tok { animation: zv-tok 6s linear infinite; }
+.zv-tok2 { animation: zv-tok 8s linear infinite; }
+.zv-otoc { transform-origin: 80px 80px; animation: zv-otoc 14s linear infinite; }
+.zv-otoc2 { transform-origin: 80px 80px; animation: zv-otoc 22s linear infinite reverse; }
+.zv-puls { animation: zv-puls 1.6s ease-in-out infinite; }
+.zv-ted { animation: zv-ted 9s linear infinite alternate; }
+.zv-pauza * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { section:not(.zv-bezi) .zv-jizda, section:not(.zv-bezi) svg * , section:not(.zv-bezi) .zv-puls { animation-play-state: paused; } }
