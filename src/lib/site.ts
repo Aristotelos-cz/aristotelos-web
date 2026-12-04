@@ -30,6 +30,8 @@ export const PAGES: PageInfo[] = [
   { path: '/kalkulacka-uspor/kontaktni-centrum', title: 'Kalkulačka úspor pro kontaktní centra', description: 'Spočítejte si, kolik kontaktní centrum ušetří automatickým plánováním směn: přesnější obsazení intervalů, nižší fluktuace operátorů a čas plánovačů. Předpoklady se zdroji.' },
   { path: '/kalkulacka-uspor/retail', title: 'Kalkulačka úspor pro obchody a lékárny', description: 'Spočítejte si, kolik obchodní řetězec nebo síť lékáren ušetří automatickým plánováním směn: čas vedoucích prodejen a pracovní doba podle návštěvnosti.' },
   { path: '/ochrana-osobnich-udaju', title: 'Ochrana osobních údajů', description: 'Jak AristoTelos zachází s osobními údaji z webu, formuláře pro ukázku a obchodní komunikace.', noindex: true },
+  // Zkušební varianta úvodní stránky s živým řídicím panelem, skrytá před vyhledávači (docs/varianta-uvodu.md)
+  { path: '/varianta-uvodu', title: 'Plánování směn a docházka (varianta úvodní stránky)', description: 'AristoTelos naplánuje směny za hodiny místo dnů, vždy podle zákoníku práce. Ukázka toho, jak plánovač pracuje uvnitř.', noindex: true },
 ]
 
 export function pageInfo(path: string): PageInfo {
