@@ -21,6 +21,11 @@ Pojmy z aplikace a jejich anglické názvy pro budoucí anglickou verzi jsou ve 
 - API se popisuje oblastmi (plán směn a požadavky, agentury, objem práce, stavy zaměstnanců, hromadná synchronizace,
   příjem souborů). Technické názvy rozhraní se nezveřejňují, zákazník je dostane v dokumentaci.
 - Ceny se na webu neuvádějí („ceny se připravují na míru“), kalkulačky ukazují jen úsporu.
+- Provoz a zálohy (potvrdil obchod v prosinci 2026, platí pro provoz jako služba): datové centrum ČRa s úrovní Tier III,
+  data ve třech lokalitách v Česku (ČRa a dvě další), zálohy šifrované a nejméně jednou denně, obnovu ze zálohy
+  pravidelně zkoušíme. Města lokalit, četnost záloh přesněji než „nejméně jednou denně“ ani automatické přepnutí
+  provozu do jiné lokality se neuvádějí. Texty jsou v `ZalohyDat.tsx`, v odpovědi „Kde jsou naše data?“ na stránce
+  Bezpečnost (`Bezpecnost.tsx` a `faq.json`) a v `llms.txt`.
 
 ## Časté otázky
 
