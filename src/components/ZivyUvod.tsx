@@ -3,7 +3,7 @@
 // Varianta úvodní stránky s živým řídicím panelem (zkušební adresa /varianta-uvodu, viz docs/varianta-uvodu.md).
 // Úvod: text vlevo, vpravo síť „vstupy → AristoTelos → výstupy“ s počítadlem a krátkým záznamem.
 // Druhá část: řídicí panel plánovače (předpověď, pokrytí intervalů, záznam, zákoník práce, přání, provoz).
-// Všechna čísla v animacích jsou ilustrační, panely to říkají. Pohyb jde zastavit tlačítkem
+// Všechna čísla i jména v animacích jsou ilustrační (smyšlená), panely to říkají. Pohyb jde zastavit tlačítkem
 // a při nastavení „omezit pohyb“ v systému se ukázka sama nespustí.
 import { useEffect, useReducer, useState, useSyncExternalStore } from 'react'
 
@@ -22,12 +22,12 @@ const UDALOSTI: [Role, string][] = [
   ['PŘEDPOVĚĎ', 'Po 8:00 · 412 hovorů'],
   ['KAPACITY', 'Po 8:00 · 34 operátorů'],
   ['PLÁN', 'lepší pokrytí špičky'],
-  ['PŘÁNÍ', '#0142 volno v pátek ✓'],
+  ['PŘÁNÍ', 'Jana: volno v pátek ✓'],
   ['ZÁKONÍK', 'odpočinek ≥ 11 h ✓'],
   ['PLÁN', 'noční směny vyrovnány'],
-  ['PŘÁNÍ', 'výměna #0087 ↔ #0311 ✓'],
+  ['PŘÁNÍ', 'výměna Petr ↔ Lucie ✓'],
   ['ZÁKONÍK', 'přestávka po 6 h ✓'],
-  ['DOCHÁZKA', 'nemoc → volná směna'],
+  ['DOCHÁZKA', 'nemoc Tomáše → záskok'],
   ['PLÁN', 'nabídnuto 5 pracovníkům'],
   ['KAPACITY', 'So 10:00 · 21 operátorů'],
   ['ZÁKONÍK', 'vyrovnávací období ✓'],
@@ -62,8 +62,9 @@ const PROUDY_VYSTUP = VYSTUPY.map((_, i) => {
 })
 
 const DNY = ['Po', 'Út', 'St', 'Čt', 'Pá', 'So', 'Ne']
-// Časová osa týdne (z varianty B na plátně): 6 operátorů × 7 dní, směny se postupně doplňují
-const LIDE = ['#0142', '#0087', '#0311', '#0204', '#0418', '#0055']
+// Časová osa týdne (z varianty B na plátně): 6 operátorů × 7 dní, směny se postupně doplňují.
+// Jména jsou smyšlená, stejná jako v záznamu (Tomáš na řádku 4 onemocní).
+const LIDE = ['Jana N.', 'Petr K.', 'Lucie M.', 'Tomáš H.', 'Eva S.', 'Ondřej D.']
 const volno = (r: number, d: number) => (r + d * 3) % 7 === 0 || (r + d) % 9 === 4
 const CELKEM_SMEN = LIDE.reduce((a, _, r) => a + DNY.filter((_, d) => !volno(r, d)).length, 0)
 
@@ -147,7 +148,6 @@ export default function ZivyUvod() {
   }))
   const hotovoProcent = Math.round((naplanovano / CELKEM_SMEN) * 100) + '\u00a0%'
   const stav = pauza ? 'pozastaveno' : krokPlanu >= 42 ? 'plán hotový' : 'počítá'
-  const prichody = 40 + (Math.floor(t / 40) % 2)
 
   return (
     <>
@@ -382,8 +382,8 @@ export default function ZivyUvod() {
             <div style={karta}>
               <div style={hlavickaKarty}><span><span style={{ color: '#33424F' }}>07</span> · Provoz a docházka dnes</span></div>
               <div className="zv-provoz">
-                <div><strong>{prichody} / 42</strong><span>příchodů podle plánu</span></div>
-                <div><strong style={{ color: '#C2410C' }}>1</strong><span>náhlá absence → volná směna</span></div>
+                <div><strong>41 z 42</strong><span>pracovníků přišlo podle plánu</span></div>
+                <div><strong style={{ color: '#C2410C' }}>1</strong><span>nemoc, směnu převzal kolega</span></div>
                 <div><strong>3</strong><span>výměny směn schválené v mobilu</span></div>
                 <div><strong style={{ color: '#0B6B52' }}>→ mzdy</strong><span>odpracovaný čas a příplatky</span></div>
               </div>
