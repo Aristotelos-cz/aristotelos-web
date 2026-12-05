@@ -712,44 +712,106 @@ main > section.pf-sekce > * { zoom: 1 !important; }
   .iz-karty { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Telefon (do 700 px): ve schématech nejsou čáry, místo nich svislé toky mezi rámečky pod sebou
-   (ZivyUvod, ZalohyDat, IntegraceZivyUvod). Barva toku je currentColor, směr třídou -dolu / -nahoru. */
-@keyframes tok-dolu { to { background-position: 0 14px; } }
-@keyframes tok-nahoru { to { background-position: 0 -14px; } }
-.zl-m, .iz-svisle, .iz-terminal-m { display: none; }
+/* Telefon (do 700 px): animace přestavěné tak, aby byl celý příběh vidět na jedné obrazovce
+   (návrh na plátně, stránka Telefon; popis v docs/varianta-uvodu.md). Na počítači je nic z toho nevidět. */
+.jen-mobil, .zv-dop, .zl-m, .iz-m { display: none; }
 @media (max-width: 700px) {
-  .zv-vstupy, .zv-vystupy { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .zv-vstupy li, .zv-vystupy li { padding: 0; }
-  .zv-vstupy li > div, .zv-vystupy li > div { height: 100%; transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s; }
-  .zv-vstupy li.zv-aktivni > div { border-color: var(--barva); box-shadow: 0 0 0 3px color-mix(in srgb, var(--barva) 16%, transparent); }
-  .zv-vystupy li.zv-aktivni > div { border-color: #FF6633; background: #FFF6F2; box-shadow: 0 0 0 3px rgba(255, 102, 51, 0.14); }
-  .zv-vstupy strong { align-items: flex-start; }
-  .zv-vstupy .zv-tecka { margin-top: 0.42em; }
-  .zv-vystupy strong { flex-wrap: wrap; }
-  .zv-vystupy em { flex-basis: 100%; margin-left: 0; }
-  .zv-stred { min-height: 150px; }
-  .zv-stred::before, .zv-stred::after { content: ''; position: absolute; left: 50%; width: 2px; height: 34px; transform: translateX(-50%); background: repeating-linear-gradient(to bottom, currentColor 0 5px, transparent 5px 14px); background-size: 100% 14px; animation: tok-dolu 0.7s linear infinite; }
-  .zv-stred::before { top: 0; color: #006E99; }
-  .zv-stred::after { bottom: 0; color: #FF6633; }
-  .zv-pauza .zv-stred::before, .zv-pauza .zv-stred::after { animation-play-state: paused; }
+  .jen-pc { display: none; }
+  .jen-mobil { display: revert; }
 
-  .zl-schema { grid-template-areas: "a a" "m1 m1" "b b" "m2 m3" "d e"; row-gap: 0; }
-  .zl-m { display: block; position: relative; justify-self: center; width: 2px; height: 24px; color: #C5D0D9; background: repeating-linear-gradient(to bottom, #C5D0D9 0 3px, transparent 3px 7px); }
-  .zl-m-dolu, .zl-m-nahoru { background: repeating-linear-gradient(to bottom, currentColor 0 5px, transparent 5px 14px); background-size: 100% 14px; animation: tok-dolu 0.7s linear infinite; }
-  .zl-m-nahoru { animation-name: tok-nahoru; }
-  .zl-m-chyba { background: repeating-linear-gradient(to bottom, #F5B5AC 0 3px, transparent 3px 7px); }
-  .zl-m-chyba::after { content: '✕'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 18px; height: 18px; border-radius: 50%; background: #B42318; color: #FFFFFF; font-size: 11px; line-height: 18px; text-align: center; }
-  /* Úzké rámečky záloh: bez „· Česko“ (to říká štítek „data v Česku“) a stav se smí zalomit */
+  /* Úvod: místo panelu se sítí „dopravník“ hned pod tlačítkem */
+  .zv-mrizka > .zv-panel { display: none; }
+  .zv-dop { display: block; background: #FFFFFF; border: 1px solid #D5DEE6; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 48px -28px rgba(14, 26, 36, 0.35); }
+  .zv-dop-hlava { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 14px; border-bottom: 1px solid #E3E8ED; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5866; }
+  .zv-dop-stav { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 4px; background: #FFEDE5; color: #B23A0E; }
+  .zv-dop-pas { position: relative; height: 128px; background-color: #FBFCFD; background-image: radial-gradient(#DCE3E9 1px, transparent 1px); background-size: 14px 14px; }
+  .zv-dop-cara { position: absolute; left: 0; right: 0; top: 64px; border-top: 2px dashed #C5D0D9; }
+  .zv-dop-popis { position: absolute; top: 10px; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .zv-dop-vlevo, .zv-dop-vpravo { position: absolute; top: 46px; width: 50%; overflow: hidden; }
+  .zv-dop-vlevo { left: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 62%, transparent 92%); mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 62%, transparent 92%); }
+  .zv-dop-vpravo { right: 0; -webkit-mask-image: linear-gradient(90deg, transparent 8%, #000 38%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 8%, #000 38%, #000 86%, transparent 100%); }
+  .zv-dop-jizda { display: flex; width: max-content; animation: zv-dop-pas 9s linear infinite; }
+  .zv-dop-jizda-ven { animation-duration: 7s; }
+  .zv-dop-jizda > span { display: flex; gap: 8px; padding-right: 8px; }
+  .zv-dop-stitek { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; background: #FFFFFF; border: 1px solid color-mix(in srgb, var(--barva) 45%, #FFFFFF); border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .zv-dop-stitek i { width: 8px; height: 8px; border-radius: 50%; background: var(--barva); }
+  .zv-dop-stitek-ven { background: #FFF6F2; border-color: #F3C6B3; color: #8A3A12; }
+  .zv-dop-jadro { position: absolute; left: 50%; top: 64px; width: 104px; height: 104px; transform: translate(-50%, -50%); }
+  .zv-dop-jadro svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .zv-dop-jadro .zv-otoc, .zv-dop-jadro .zv-otoc2 { transform-origin: 52px 52px; }
+  .zv-dop-vlna { position: absolute; inset: 14px; border-radius: 50%; background: rgba(255, 102, 51, 0.28); animation: zv-dop-vlna 2s ease-out infinite; }
+  .zv-dop-znak { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 8px; background: #FFFFFF; border: 1.5px solid #FF6633; border-radius: 8px; box-shadow: 0 8px 18px -10px rgba(194, 65, 12, 0.6); font-family: 'IBM Plex Mono', Menlo, monospace; }
+  .zv-dop-znak b { font-size: 12px; font-weight: 600; }
+  .zv-dop-znak small { font-size: 8.5px; letter-spacing: 0.04em; text-transform: uppercase; color: #4A5866; }
+  .zv-dop-pata { display: flex; flex-direction: column; gap: 8px; padding: 10px 14px 12px; border-top: 1px solid #E3E8ED; }
+  .zv-dop-radek { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px; color: #4A5866; }
+  .zv-dop-radek b { font-size: 13px; font-weight: 600; color: #0E1A24; }
+  .zv-dop-plan { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
+  .zv-dop-pruh { flex: 1; height: 8px; border-radius: 4px; background: #EEF2F5; overflow: hidden; }
+  .zv-dop-pruh > span { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #006E99, #FF6633); transition: width 0.3s; }
+  .zv-dop-plan em { min-width: 58px; text-align: right; font-style: normal; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 12px; color: #0B6B52; }
+
+  /* Zálohy: rámečky pod sebou, mezi nimi tlusté linky s putujícími tečkami, kroky v jedné řadě */
+  .zl-fakta, .zl-poznamka, .zl-stavy, .zl-dny { display: none !important; }
+  .zl-kroky { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; padding: 10px 12px 0; }
+  .zl-krok { flex-direction: column; gap: 1px; min-height: 44px; padding: 0 2px; font-size: 12.5px; }
+  .zl-krok span { font-size: 10px; }
+  .zl-schema { grid-template-areas: "a a" "m1 m1" "b b" "v v" "d e"; row-gap: 0; margin: 10px 12px 0; }
+  .zl-mrak { width: 44px; height: 30px; }
+  .zl-m { display: block; position: relative; }
+  .zl-m svg { position: absolute; overflow: visible; }
+  .zl-m1 { height: 34px; }
+  .zl-m1 svg { left: 50%; top: 0; width: 20px; height: 34px; margin-left: -10px; }
+  .zl-m-vidlice { height: 46px; }
+  .zl-m-vidlice svg { inset: 0; width: 100%; height: 100%; }
+  .zl-m-podklad { fill: none; stroke: #C5D0D9; stroke-width: 2; stroke-dasharray: 2 4; }
+  .zl-m-chyba .zl-m-podklad { stroke: #F5B5AC; }
+  .zl-m-tok { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1 10; opacity: 0; transition: opacity 0.3s; animation: zl-m-tok 0.7s linear infinite; }
+  .zl-m-zpet { animation-direction: reverse; }
+  .zl-m-ted { opacity: 1; }
+  .zl-m-krizek { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%; background: #B42318; color: #FFFFFF; font-size: 13px; line-height: 22px; text-align: center; }
+  .zl-m-zamek { position: absolute; top: 50%; width: 13px; height: 15px; transform: translate(-50%, -50%); animation: zl-puls 1s ease-in-out infinite; }
+  .zl-m-zamek-1 { left: 30%; }
+  .zl-m-zamek-2 { left: 70%; }
+  /* Úzké rámečky záloh: bez „· Česko“ a stav se smí zalomit */
   .zl-zaloha .zl-zeme { display: none; }
   .zl-stav { white-space: normal; }
-  .zl-m-zamek { position: absolute; left: 8px; top: 50%; width: 12px; height: 14px; transform: translateY(-50%); animation: zl-puls 1.2s ease-in-out infinite; }
 
-  .iz-svisle { display: block; align-self: center; width: 2px; height: 26px; margin: -2px 0; background: repeating-linear-gradient(to bottom, #C5D0D9 0 3px, transparent 3px 7px); }
-  .iz-svisle-dolu, .iz-svisle-nahoru { background: repeating-linear-gradient(to bottom, currentColor 0 5px, transparent 5px 14px); background-size: 100% 14px; animation: tok-dolu 0.7s linear infinite; }
-  .iz-svisle-nahoru { animation-name: tok-nahoru; }
-  .iz-terminal-m { display: flex; flex-direction: column; min-height: calc(5 * 1.5em + 14px); padding: 6px 10px; border-left: 3px solid; border-radius: 8px; background: #0E1A24; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11px; line-height: 1.5; color: #C3CED7; transition: border-color 0.3s; }
-  .iz-terminal-m > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .iz-terminal-m-hlava { display: flex; align-items: center; gap: 6px; color: #FFFFFF; font-weight: 600; }
+  /* Integrace: API, linka s balíčky dat, karta právě napojovaného systému a krokovač na jedné obrazovce */
+  .iz-akce .iz-prsten, .iz-uzel small, .iz-karty, .iz-dole { display: none !important; }
+  .iz-tlacitko-druhe { min-height: 48px; padding: 0; border: 0; background: none; color: #006E99; }
+  .iz-tlacitko-druhe:hover { color: #004A68; }
+  .iz-m { display: flex; flex-direction: column; align-items: center; margin-top: -8px; }
+  .iz-m-linka { position: relative; width: 26px; height: 34px; margin: 4px 0; }
+  .iz-m-linka::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; border-radius: 2px; background: color-mix(in srgb, var(--barva) 20%, transparent); }
+  .iz-m-linka i { position: absolute; left: 50%; top: 0; width: 10px; height: 10px; margin-left: -5px; border-radius: 3px; background: var(--barva); opacity: 0; }
+  .iz-m-dolu i { animation: iz-m-dolu 1.2s linear infinite; }
+  .iz-m-nahoru i { animation: iz-m-nahoru 1.2s linear infinite; }
+  .iz-m-linka i:nth-child(2) { animation-delay: 0.4s; }
+  .iz-m-linka i:nth-child(3) { animation-delay: 0.8s; }
+  .iz-m-karta { width: 100%; border: 2px solid var(--barva); border-radius: 12px; background: #FFFFFF; overflow: hidden; box-shadow: 0 0 0 4px color-mix(in srgb, var(--barva) 13%, transparent), 0 18px 30px -20px var(--barva); transition: border-color 0.3s, box-shadow 0.3s; }
+  .iz-m-pruh { display: flex; justify-content: space-between; align-items: center; padding: 5px 10px; background: var(--barva); color: #FFFFFF; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; transition: background-color 0.3s; }
+  .iz-m-hlava { display: flex; flex-direction: column; gap: 1px; padding: 8px 12px 6px; }
+  .iz-m-hlava strong { font-size: 16px; font-weight: 600; }
+  .iz-m-hlava > span { font-size: 13px; color: #4A5866; }
+  .iz-m-terminal { display: flex; flex-direction: column; min-height: calc(4 * 1.55em + 14px); margin: 0 10px 10px; padding: 7px 10px; border-radius: 8px; background: #0E1A24; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px; line-height: 1.55; color: #C3CED7; }
+  .iz-m-terminal > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .iz-m-krokovac { position: relative; align-self: stretch; display: flex; justify-content: space-between; margin-top: 14px; }
+  .iz-m-krokovac::before { content: ''; position: absolute; left: 18px; right: 18px; top: 17px; height: 2px; background: #DCE3E9; }
+  .iz-m-kolecko { position: relative; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; border: 2px solid #DCE3E9; background: #FFFFFF; color: #8A99A6; font-size: 13px; font-weight: 700; transition: background-color 0.3s, border-color 0.3s, color 0.3s; }
+  .iz-m-ted { border-color: var(--barva); color: var(--barva); animation: iz-m-krouzek 1.2s ease-out infinite; }
+  .iz-m-hotovo { border-color: var(--barva); background: var(--barva); color: #FFFFFF; }
+  .iz-m-stav { align-self: stretch; display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11.5px; color: #4A5866; }
+  .iz-m-stav b { color: #0E1A24; }
+  .iz-m-stav > span:last-child { color: #B23A0E; }
+  .iz-m-kroky { align-self: stretch; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+  .iz-m-kroky > span { height: 5px; border-radius: 3px; background: #E3E8ED; transition: background-color 0.3s; }
+  .iz-m-kroky .iz-m-krok-hotovo { background: var(--barva); }
+  .iz-m-kroky .iz-m-krok-ted { background: color-mix(in srgb, var(--barva) 40%, transparent); }
 }
-@media (max-width: 400px) { .iz-karta-pruh { letter-spacing: 0; padding-left: 8px; } .iz-stitek { gap: 4px; } }
-
+@keyframes zv-dop-pas { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes zv-dop-vlna { from { transform: scale(0.9); opacity: 0.5; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes zl-m-tok { to { stroke-dashoffset: -22; } }
+@keyframes iz-m-dolu { from { transform: translateY(-14px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } to { transform: translateY(30px); opacity: 0; } }
+@keyframes iz-m-nahoru { from { transform: translateY(30px); opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } to { transform: translateY(-14px); opacity: 0; } }
+@keyframes iz-m-krouzek { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--barva) 45%, transparent); } to { box-shadow: 0 0 0 8px transparent; } }
