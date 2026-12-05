@@ -1,8 +1,8 @@
 # Varianta úvodní stránky
 
-Zkušební web má dvě verze k porovnání: dnešní (1) a animovanou (2). Animovaná verze má dvě stránky:
-`/varianta-uvodu` (úvodní stránka s živým řídicím panelem) a `/varianta-integrace` (Integrace a API se stromem
-napojení). Dnešní stránky `/` a `/integrace-a-api` zůstávají beze změny. Varianty jsou skryté: mají značku noindex
+Zkušební web má dvě verze k porovnání: původní (1) a animovanou (2), přepínají se v hlavičce (viz níže). Animovaná
+verze má dvě vlastní stránky: `/varianta-uvodu` (úvodní stránka s živým řídicím panelem) a `/varianta-integrace`
+(Integrace a API se stromem napojení). Dnešní stránky `/` a `/integrace-a-api` zůstávají beze změny. Varianty jsou skryté: mají značku noindex
 a nejsou v menu, v mapě webu ani v `llms.txt`. Návrh vznikl na plátně [Web AT – živý řídicí panel](https://claude.ai/artifact/3aYTEX8hepjPFG7HykE3YG)
 (varianta A2) podle videí s „řídicími panely“ AI agentů. Plátno teď ukazuje vedle sebe obě verze k porovnání,
 „1 · Dnešní web“ (snímek dnešní stránky) a „2 · Živý úvod a zálohy (A2)“; starší návrhy A, B a C jsou níž v archivu.
@@ -47,12 +47,15 @@ Systémy, oblasti API, způsoby napojení a přihlášení jsou ze stránky Inte
 
 ## Přepínač verzí pro kolegy
 
-Na zkušební adrese (když `INDEXABLE` je false, tedy na `*.vercel.app` a v náhledových nasazeních) plave na čtyřech
-stránkách (`/`, `/varianta-uvodu`, `/integrace-a-api`, `/varianta-integrace`) dole uprostřed lišta s volbou verze
-(1 Dnešní web, 2 Animovaná) a stránky (Úvod, Integrace a API), `PrepinacVerzi.tsx`. Dvojice stránek jsou
-v `STRANKY_VERZI`. Kolegům stačí poslat jeden odkaz. Na aristotelos.com se lišta nikdy neukáže,
-na ostatních stránkách také ne. Je pevně umístěná, takže nemění výšku částí. Lokálně ji uvidíte,
-když web sestavíte a spustíte s proměnnou prostředí `SITE_INDEXING` nastavenou na off.
+Na zkušební adrese (když `INDEXABLE` je false, tedy na `*.vercel.app` a v náhledových nasazeních) je v hlavičce vedle
+„Domluvit ukázku“ přepínač **Původní | Animovaná** (`PrepinacVerzi.tsx`, na oknech 1200–1365 px jen „1 | 2“,
+pod 1200 px v rozbaleném menu). Volba se uloží do cookie `verze-webu` na půl roku a `src/proxy.ts` podle ní na stejných
+adresách vrací animované varianty: `/` → `/varianta-uvodu`, `/integrace-a-api` → `/varianta-integrace`. Adresa
+v prohlížeči se nemění, takže menu, logo i odkazy vedou dál do zvolené verze. Ostatní stránky jsou v obou verzích stejné.
+Kolegům stačí poslat jeden odkaz. Na aristotelos.com se přepínač nikdy neukáže a proxy tam nic nepřepisuje.
+Aby se přepínač vešel a hlavička zůstala na jednom řádku (73 px), je hlavička zkušebního webu o něco širší a menu
+těsnější (třída `site-header-zkusebni`). Lokálně přepínač uvidíte, když web sestavíte a spustíte s proměnnou prostředí
+`SITE_INDEXING` nastavenou na off.
 
 Čísla v animacích jsou ilustrační a panel to říká („Ukázka výpočtu · ilustrační data“). Jména pracovníků v časové ose
 a v záznamu jsou smyšlená (Jana N., Petr K., Lucie M., Tomáš H., Eva S., Ondřej D.). AristoTelos se nepopisuje jako AI agenti: plán počítá matematický model.
@@ -63,13 +66,15 @@ a v záznamu jsou smyšlená (Jana N., Petr K., Lucie M., Tomáš H., Eva S., On
 | --- | --- |
 | `src/components/ZivyUvod.tsx` | Úvod se sítí a řídicí panel, animace a jejich stav |
 | `src/components/ZalohyDat.tsx` | Zabezpečený cloud a zálohy, schéma po krocích; použitý i na stránce Bezpečnost |
-| `src/components/PrepinacVerzi.tsx` | Lišta s verzí a stránkou na zkušební adrese, vkládá ji `src/app/[[...slug]]/page.tsx` |
+| `src/components/PrepinacVerzi.tsx` | Přepínač „Původní / Animovaná“ v hlavičce zkušebního webu, ukládá cookie `verze-webu` |
+| `src/proxy.ts` | Podle cookie vrací na `/` a `/integrace-a-api` animované varianty (jen na zkušební adrese) |
+| `src/components/SiteHeader.tsx`, `src/app/layout.tsx` | Hlavička dostane `zkusebni` (podle `INDEXABLE`) a ukáže přepínač |
 | `src/components/IntegraceZivyUvod.tsx` | Úvod Integrace a API se stromem napojení, animace a jejich stav |
 | `src/components/pages/IntegraceApiVarianta.tsx` | Stránka: `IntegraceZivyUvod` a pod ním stránka Integrace a API bez vlastního úvodu |
 | `src/components/pages/IntegraceApi.tsx` | Stránka Integrace a API; s `bezUvodu` vynechá svůj úvod |
 | `src/components/pages/MainVarianta.tsx` | Stránka: `ZivyUvod`, `ZalohyDat` a pod nimi úvodní stránka bez vlastního úvodu |
 | `src/components/pages/Main.tsx` | Úvodní stránka; s `bezUvodu` vynechá svůj úvod |
-| `src/app/globals.css` | Třídy `zv-*` (úvod a řídicí panel), `zl-*` (zálohy), `iz-*` (strom napojení) a `pv*` (přepínač verzí) |
+| `src/app/globals.css` | Třídy `zv-*` (úvod a řídicí panel), `zl-*` (zálohy), `iz-*` (strom napojení), `pv*` a `site-header-zkusebni` (přepínač verzí) |
 
 ## Pohyb a přístupnost
 
@@ -89,9 +94,10 @@ karet a popis v rámečku se zkrátí na jeden řádek. Na šířce 1001–1199 
 vstupy, AristoTelos a výstupy pod sebou. Ve schématu záloh se pod 760 px výšky schová poznámka o instalaci u zákazníka,
 na telefonu jsou rámečky pod sebou bez spojnic.
 
-Strom napojení na počítači: pod 860 px výšky zmizí spodní řádek (průběh importu, způsob napojení), pod 680 px terminály
-v kartách. Na šířce 1001–1365 px zmizí kroužek importů, pod 1200 px jsou karty ve dvou řadách bez stromu a terminálů.
-Na tabletu jsou karty ve čtyřech sloupcích, na telefonu ve dvou bez terminálů a bez bočních rámečků.
+Strom napojení na počítači: spodní řádek s průběhem importu a způsobem napojení je vidět vždy. Pod 800 px výšky zmizí
+terminály v kartách, pod 680 px i větve stromu a kroužek importů. Na šířce 1001–1365 px zmizí kroužek importů, pod
+1200 px jsou karty ve dvou řadách bez stromu a terminálů. Na tabletu jsou karty ve čtyřech sloupcích, na telefonu
+ve dvou bez terminálů a bez bočních rámečků.
 
 ## Když se varianta schválí
 
@@ -99,6 +105,7 @@ Na tabletu jsou karty ve čtyřech sloupcích, na telefonu ve dvou bez terminál
    Část `ZalohyDat` na stránce Bezpečnost zůstává, na úvodní stránku ji přidat podle toho, zda ji tam chcete.
    V `src/components/pages/IntegraceApi.tsx` nahradit úvod komponentou `IntegraceZivyUvod` a třídy `flow*` smazat.
 2. Zrušit adresy `/varianta-uvodu` a `/varianta-integrace` v `PAGES` (`src/lib/site.ts`) a v `COMPONENTS`
-   (`src/app/[[...slug]]/page.tsx`), smazat `MainVarianta.tsx`, `IntegraceApiVarianta.tsx`, přepínač verzí
-   (`PrepinacVerzi.tsx`, jeho řádek v `page.tsx` a třídy `pv*`) a tuto stránku dokumentace a upravit odkazy na ni.
+   (`src/app/[[...slug]]/page.tsx`), smazat `MainVarianta.tsx`, `IntegraceApiVarianta.tsx`, `src/proxy.ts`, přepínač
+   verzí (`PrepinacVerzi.tsx`, volbu `zkusebni` v `SiteHeader.tsx` a `layout.tsx`, třídy `pv*` a `site-header-zkusebni`)
+   a tuto stránku dokumentace a upravit odkazy na ni.
 3. Kontroly z [nasazení a kontrol](nasazeni-a-kontroly.md#kontroly-před-nahráním).
