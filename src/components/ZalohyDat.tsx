@@ -138,7 +138,8 @@ export default function ZalohyDat({ cislo }: { cislo?: string }) {
               <strong>Zabezpečený cloud</strong>
               <span>datové centrum ČRa, Tier III</span>
               <b className="zl-stav">{hlavni === 'vypadek' ? '✕ výpadek' : hlavni === 'obnova' ? '↻ obnova ze zálohy' : '● v provozu'}</b>
-              {hlavni === 'obnova' && <span className="zl-prubeh"><span></span></span>}
+              {/* Pruh je tu vždy (jen neviditelný), aby rámeček neměnil výšku; vnitřek se připojí s obnovou a animace začne znovu */}
+              <span className={'zl-prubeh' + (hlavni === 'obnova' ? '' : ' zl-skryty')}>{hlavni === 'obnova' && <span></span>}</span>
             </div>
 
             <div className="zl-spoj" style={{ gridArea: 'c2' }}>
@@ -173,10 +174,15 @@ export default function ZalohyDat({ cislo }: { cislo?: string }) {
             </div>
           </div>
 
-          <p className="zl-popisek">
-            <span>Krok {krok + 1}/4 · {KROKY[krok].nazev}</span>
-            {KROKY[krok].text}
-          </p>
+          {/* Všechny popisy kroků leží přes sebe a vidět je jen aktuální: panel má stále výšku nejdelšího a neposkakuje */}
+          <div className="zl-popisek">
+            {KROKY.map((k, i) => (
+              <p key={k.nazev} className={i === krok ? undefined : 'zl-skryty'}>
+                <span>Krok {i + 1}/4 · {k.nazev}</span>
+                {k.text}
+              </p>
+            ))}
+          </div>
         </div>
       </div>
     </section>
