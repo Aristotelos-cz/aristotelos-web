@@ -77,8 +77,12 @@ export default function ZalohyDat({ cislo }: { cislo?: string }) {
           <h2 id="zl-nadpis" style={{ margin: 0, fontSize: 'clamp(1.7rem, min(3.2vw, 5.2vh), 2.8rem)', lineHeight: 1.1, letterSpacing: '-0.02em', fontWeight: 700, textWrap: 'balance' }}>
             Zabezpečený cloud a zálohy ve dvou dalších lokalitách
           </h2>
-          <p style={{ margin: 0, fontSize: '1.1rem', lineHeight: 1.5, color: '#33424F', maxWidth: '34em' }}>
+          <p className="jen-pc" style={{ margin: 0, fontSize: '1.1rem', lineHeight: 1.5, color: '#33424F', maxWidth: '34em' }}>
             Jako službu provozujeme AristoTelos v zabezpečeném cloudu v datovém centru Českých Radiokomunikací (ČRa) s úrovní Tier III. Vaše data jsou tak ve třech lokalitách v Česku.
+          </p>
+          {/* Telefon: jen krátký text, fakta jsou i v popisu kroků schématu */}
+          <p className="jen-mobil" style={{ margin: 0, fontSize: '1rem', lineHeight: 1.5, color: '#33424F' }}>
+            Ve službě jsou data ve třech lokalitách v Česku. Šifrované zálohy odcházejí nejméně jednou denně.
           </p>
           <ul className="zl-fakta">
             {FAKTA.map((f) => (
@@ -149,13 +153,24 @@ export default function ZalohyDat({ cislo }: { cislo?: string }) {
               {prijima && <><Zamek trida="zl-zamek zl-zamek-1" /><Zamek trida="zl-zamek zl-zamek-2" /></>}
             </div>
 
-            {/* Telefon: rámečky jsou pod sebou, místo čar je mezi nimi svislý tok (na počítači skryté) */}
-            <span className={'zl-m zl-m1' + (hlavni === 'vypadek' ? ' zl-m-chyba' : krok === 0 ? ' zl-m-dolu' : '')} style={{ gridArea: 'm1', color: '#006E99' }}></span>
-            {[2, 3].map((l) => (
-              <span key={l} className={'zl-m' + (prijima ? ' zl-m-dolu' : hlavni === 'obnova' && l === 2 ? ' zl-m-nahoru' : '')} style={{ gridArea: 'm' + l, color: prijima ? '#FF6633' : '#0B6B52' }}>
-                {prijima && <Zamek trida="zl-m-zamek" />}
-              </span>
-            ))}
+            {/* Telefon: rámečky jsou pod sebou a místo čar mezi nimi tlusté linky s putujícími tečkami (na počítači skryté) */}
+            <span className={'zl-m zl-m1' + (hlavni === 'vypadek' ? ' zl-m-chyba' : '')} style={{ gridArea: 'm1' }}>
+              <svg viewBox="0 0 20 34">
+                <path d="M10 0V34" className="zl-m-podklad" />
+                <path d="M10 0V34" className={'zl-m-tok' + (krok === 0 ? ' zl-m-ted' : '')} stroke="#006E99" />
+              </svg>
+              {hlavni === 'vypadek' && <span className="zl-m-krizek">✕</span>}
+            </span>
+            <span className="zl-m zl-m-vidlice" style={{ gridArea: 'v' }}>
+              <svg viewBox="0 0 300 46" preserveAspectRatio="none">
+                <path d="M150 0C150 26 75 20 75 46" className="zl-m-podklad" vectorEffect="non-scaling-stroke" />
+                <path d="M150 0C150 26 225 20 225 46" className="zl-m-podklad" vectorEffect="non-scaling-stroke" />
+                <path d="M150 0C150 26 75 20 75 46" className={'zl-m-tok' + (prijima ? ' zl-m-ted' : '')} stroke="#FF6633" vectorEffect="non-scaling-stroke" />
+                <path d="M150 0C150 26 225 20 225 46" className={'zl-m-tok' + (prijima ? ' zl-m-ted' : '')} stroke="#FF6633" vectorEffect="non-scaling-stroke" />
+                <path d="M150 0C150 26 75 20 75 46" className={'zl-m-tok zl-m-zpet' + (hlavni === 'obnova' ? ' zl-m-ted' : '')} stroke="#0B6B52" vectorEffect="non-scaling-stroke" />
+              </svg>
+              {prijima && <><Zamek trida="zl-m-zamek zl-m-zamek-1" /><Zamek trida="zl-m-zamek zl-m-zamek-2" /></>}
+            </span>
 
             {[2, 3].map((l) => {
               const [text, druh] = stavZalohy(l)

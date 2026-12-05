@@ -7,7 +7,7 @@
 // v terminálech jsou ilustrační a panel to říká. Tlačítko pro zastavení obchod nechtěl (prosinec 2026);
 // při „omezit pohyb“ v systému se strom sám nespustí.
 // Rozvržení a co se na nízkých a úzkých oknech schová: docs/varianta-uvodu.md (Rozvržení)
-import { useEffect, useReducer, useSyncExternalStore } from 'react'
+import { type CSSProperties, useEffect, useReducer, useSyncExternalStore } from 'react'
 
 const MONO = "'IBM Plex Mono', Menlo, monospace"
 const KROK_MS = 800
@@ -112,12 +112,12 @@ export default function IntegraceZivyUvod() {
           </div>
           <div className="iz-vpravo">
             <p className="hero-lead" style={{ margin: 0, fontSize: '1.05rem', lineHeight: 1.5, color: '#33424F', maxWidth: '40em' }}>
-              AristoTelos má propracované API pro import i export dat. Vymění si data s personálním, mzdovým a docházkovým systémem, s telefonní platformou i datovým skladem. Napojení zajistíme my, nebo si ho vaše IT udělá samo.
+              <span className="jen-pc">AristoTelos má propracované API pro import i export dat. Vymění si data s personálním, mzdovým a docházkovým systémem, s telefonní platformou i datovým skladem.</span><span className="jen-mobil">Personální, mzdový a docházkový systém, telefonní platforma i datový sklad.</span> Napojení zajistíme my, nebo si ho vaše IT udělá samo.
             </p>
             <div className="iz-akce">
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
                 <a href="#demo" className="iz-tlacitko iz-tlacitko-hlavni">Probrat napojení s IT</a>
-                <a href="#praxe" className="iz-tlacitko">Napojení z praxe</a>
+                <a href="#praxe" className="iz-tlacitko iz-tlacitko-druhe"><span className="jen-pc">Napojení z praxe</span><span className="jen-mobil">Z praxe →</span></a>
               </div>
               <div className="iz-prsten" aria-hidden="true">
                 <svg viewBox="0 0 56 56" width="44" height="44">
@@ -169,8 +169,44 @@ export default function IntegraceZivyUvod() {
               </div>
             </div>
 
-            {/* Telefon: místo stromu svislý tok mezi API a kartami (vstup nahoru do API, výstup dolů) */}
-            <span className={'iz-svisle' + (p < 5 ? (a.smer === 'in' ? ' iz-svisle-nahoru' : ' iz-svisle-dolu') : '')} style={{ color: a.barva }} aria-hidden="true"></span>
+
+            {/* Telefon: místo stromu a mřížky karet linka s balíčky dat, karta právě napojovaného systému
+                s terminálem a krokovač ze sedmi systémů (na počítači skryté) */}
+            <div className="iz-m" aria-hidden="true" style={{ '--barva': a.barva } as CSSProperties}>
+              <span className={'iz-m-linka' + (p < 5 ? (a.smer === 'in' ? ' iz-m-nahoru' : ' iz-m-dolu') : '')}>
+                <i></i><i></i><i></i>
+              </span>
+              <div className="iz-m-karta">
+                <span className="iz-m-pruh"><span>{a.stitek}</span><span>{p >= 4 ? '✓ hotovo' : '● běží'}</span></span>
+                <span className="iz-m-hlava">
+                  <strong>{a.nazev}</strong>
+                  <span>{a.popis} · {a.zpusobText ?? ZPUSOBY[a.zpusob]}</span>
+                </span>
+                <span className="iz-m-terminal">
+                  {a.log.slice(0, Math.min(4, p + 1)).map((radek, r) => (
+                    <span key={r} style={{ color: r === 0 ? '#FF8A5C' : radek.includes('✓') ? '#7BD3B8' : undefined }}>
+                      {radek}
+                      {p < 4 && r === Math.min(4, p + 1) - 1 && <span className="iz-kurzor">▌</span>}
+                    </span>
+                  ))}
+                </span>
+              </div>
+              <div className="iz-m-krokovac">
+                {SYSTEMY.map((s, i) => {
+                  const hotovy = i < j || (i === j && p >= 4)
+                  const ted = i === j && p < 4
+                  return (
+                    <span key={s.nazev} className={'iz-m-kolecko' + (hotovy ? ' iz-m-hotovo' : ted ? ' iz-m-ted' : '')} style={{ '--barva': s.barva } as CSSProperties}>
+                      {hotovy ? '✓' : <IkonaSystemu druh={s.ikona} />}
+                    </span>
+                  )
+                })}
+              </div>
+              <span className="iz-m-stav"><span><b>{hotovo} z 7</b> importů hotovo</span><span><span className="iz-puls">●</span> {KROKY[krokTed].toLowerCase()}</span></span>
+              <span className="iz-m-kroky">
+                {KROKY.map((k, i) => <span key={k} className={i < krokTed || p >= 4 ? 'iz-m-krok-hotovo' : i === krokTed ? 'iz-m-krok-ted' : undefined}></span>)}
+              </span>
+            </div>
 
             <svg className="iz-strom" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true">
               {VETVE.map((d, i) => (
@@ -208,17 +244,6 @@ export default function IntegraceZivyUvod() {
                 )
               })}
             </ul>
-
-            {/* Telefon: terminály v kartách se nevejdou, průběh aktivního systému je v jednom terminálu pod kartami */}
-            <div className="iz-terminal-m" aria-hidden="true" style={{ borderColor: a.barva }}>
-              <span className="iz-terminal-m-hlava"><span className="iz-tecka" style={{ background: a.barva }}></span>{a.nazev}</span>
-              {a.log.slice(0, Math.min(4, p + 1)).map((radek, r) => (
-                <span key={r} style={{ color: r === 0 ? '#FF8A5C' : radek.includes('✓') ? '#7BD3B8' : undefined }}>
-                  {radek}
-                  {p < 4 && r === Math.min(4, p + 1) - 1 && <span className="iz-kurzor">▌</span>}
-                </span>
-              ))}
-            </div>
 
             <div className="iz-dole" aria-hidden="true">
               <span className="iz-dole-cast">

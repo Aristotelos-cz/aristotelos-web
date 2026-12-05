@@ -51,6 +51,16 @@ const VYSTUPY = [
   { nazev: 'Podklady pro mzdy', detail: 'hodiny a příplatky, např. do SAP' },
   { nazev: 'Reporty a KPI', detail: 'dodržování plánu a přesčasy' },
 ]
+// Telefon: krátké názvy pro „dopravník“ (vstupy jedou do AristoTela, výstupy z něj odjíždějí)
+const DOPRAVNIK_VSTUPY = [
+  { nazev: 'Hovory', barva: '#006E99' },
+  { nazev: 'Zaměstnanci', barva: '#5B63C9' },
+  { nazev: 'Přání z mobilu', barva: '#2E9C8A' },
+  { nazev: 'Docházka', barva: '#5B6B78' },
+  { nazev: 'Zákoník práce', barva: '#C99A06' },
+  { nazev: 'KPI', barva: '#3BA9E0' },
+]
+const DOPRAVNIK_VYSTUPY = ['Plán směn', 'Potřeba pracovníků', 'Směny v mobilu', 'Podklady pro mzdy', 'Reporty a KPI']
 // Proudy mezi rámečky a jádrem: souřadnice 0–100 na šířku, 0–600 na výšku (svg se roztáhne na výšku seznamů)
 const PROUDY_VSTUP = VSTUPY.map((v, i) => {
   const y = (i + 0.5) * 100
@@ -144,11 +154,9 @@ export default function ZivyUvod() {
       return { vidi, ranni: (r + d) % 3 !== 0, nemoc, znak }
     }),
   }))
-  const hotovoProcent = Math.round((naplanovano / CELKEM_SMEN) * 100) + '\u00a0%'
+  const procentPlanu = Math.round((naplanovano / CELKEM_SMEN) * 100)
+  const hotovoProcent = procentPlanu + '\u00a0%'
   const stav = pauza ? 'pozastaveno' : krokPlanu >= 42 ? 'plán hotový' : 'počítá'
-  // Telefon (bez čar ze sítě): postupně se rozsvítí jeden vstup a s malým zpožděním jeden výstup, asi každou sekundu
-  const vstupTed = pauza ? -1 : Math.floor(t / 9) % VSTUPY.length
-  const vystupTed = pauza ? -1 : Math.floor((t + 4) / 9) % VYSTUPY.length
 
   return (
     <>
@@ -182,10 +190,59 @@ export default function ZivyUvod() {
               Plán směn za hodiny, ne za dny. <span style={{ color: '#006E99' }}>S jistotou zákoníku práce.</span>
             </h1>
             <p className="hero-lead" style={{ margin: 0, fontSize: '1.1rem', lineHeight: 1.5, color: '#33424F', maxWidth: '36em' }}>
-              AristoTelos předpoví objem práce, spočítá potřebný počet pracovníků a z miliard možných kombinací vybere plán, ve kterém sedí provoz, náklady i přání zaměstnanců. Podívejte se, jak to vypadá uvnitř.
+              AristoTelos předpoví objem práce, spočítá potřebný počet pracovníků a z miliard možných kombinací vybere <span className="jen-pc">plán, ve kterém sedí provoz, náklady i přání zaměstnanců. Podívejte se, jak to vypadá uvnitř.</span><span className="jen-mobil">nejlepší plán.</span>
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
               <a href="#demo" style={{ display: 'inline-flex', alignItems: 'center', minHeight: '52px', padding: '0 26px', borderRadius: '8px', background: '#0072A3', color: '#FFFFFF', fontWeight: 600, fontSize: '16px', textDecoration: 'none' }}>Domluvit ukázku</a>
+            </div>
+            {/* Telefon: „dopravník“ hned na první obrazovce místo panelu se sítí (ten je na telefonu skrytý) */}
+            <div className="zv-dop" aria-hidden="true">
+              <div className="zv-dop-hlava">
+                <span><span style={{ color: '#C2410C' }}>01</span> · Data → jeden plán</span>
+                <span className="zv-dop-stav"><span className="zv-puls">●</span>{stav}</span>
+              </div>
+              <div className="zv-dop-pas">
+                <span className="zv-dop-cara"></span>
+                <span className="zv-dop-popis" style={{ left: '14px', color: '#006E99' }}>Vstupy →</span>
+                <span className="zv-dop-popis" style={{ right: '14px', color: '#C2410C' }}>→ Výstupy</span>
+                <div className="zv-dop-vlevo">
+                  <div className="zv-dop-jizda">
+                    {[0, 1].map((k) => (
+                      <span key={k}>
+                        {DOPRAVNIK_VSTUPY.map((v) => (
+                          <span key={v.nazev} className="zv-dop-stitek" style={{ '--barva': v.barva } as CSSProperties}><i></i>{v.nazev}</span>
+                        ))}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div className="zv-dop-vpravo">
+                  <div className="zv-dop-jizda zv-dop-jizda-ven">
+                    {[0, 1].map((k) => (
+                      <span key={k}>
+                        {DOPRAVNIK_VYSTUPY.map((v) => <span key={v} className="zv-dop-stitek zv-dop-stitek-ven">{v}</span>)}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div className="zv-dop-jadro">
+                  <span className="zv-dop-vlna"></span>
+                  <svg viewBox="0 0 104 104">
+                    <circle cx="52" cy="52" r="50" fill="#FFF1EB" />
+                    <g className="zv-otoc"><circle cx="52" cy="52" r="44" fill="none" stroke="#FF6633" strokeWidth="1.6" strokeDasharray="3 7" /></g>
+                    <g className="zv-otoc2"><circle cx="52" cy="52" r="36" fill="none" stroke="#006E99" strokeOpacity="0.6" strokeWidth="1.2" strokeDasharray="14 6 2 6" /></g>
+                  </svg>
+                  <span className="zv-dop-znak"><b>AristoTelos</b><small>model</small></span>
+                </div>
+              </div>
+              <div className="zv-dop-pata">
+                <div className="zv-dop-radek"><span>prověřeno kombinací</span><b>{cislo(kombinace)}</b></div>
+                <div className="zv-dop-plan">
+                  <span>Plán směn</span>
+                  <span className="zv-dop-pruh"><span style={{ width: procentPlanu + '%' }}></span></span>
+                  <em>{procentPlanu >= 100 ? 'hotovo' : hotovoProcent}</em>
+                </div>
+              </div>
             </div>
             <div className="zv-cisla">
               <div><strong>20 000+</strong><span>pracovníků ve směnách</span></div>
@@ -213,8 +270,8 @@ export default function ZivyUvod() {
                 <div>
                   <h2 className="zv-nadpis-seznamu" style={{ color: '#006E99' }}>Vstupy</h2>
                   <ul className="zv-vstupy">
-                    {VSTUPY.map((v, i) => (
-                      <li key={v.nazev} className={i === vstupTed ? 'zv-aktivni' : undefined} style={{ '--barva': v.barva } as CSSProperties}>
+                    {VSTUPY.map((v) => (
+                      <li key={v.nazev}>
                         <div>
                           <strong><span aria-hidden="true" className="zv-tecka" style={{ background: v.barva }}></span>{v.nazev}</strong>
                           <span>{v.detail}</span>
@@ -265,7 +322,7 @@ export default function ZivyUvod() {
                   <h2 className="zv-nadpis-seznamu" style={{ color: '#C2410C' }}>Výstupy</h2>
                   <ul className="zv-vystupy">
                     {VYSTUPY.map((v, i) => (
-                      <li key={v.nazev} className={i === vystupTed ? 'zv-aktivni' : undefined}>
+                      <li key={v.nazev}>
                         <div>
                           <strong>{v.nazev}{i === 0 && <em>hotovo {hotovoProcent}</em>}</strong>
                           <span>{v.detail}</span>
