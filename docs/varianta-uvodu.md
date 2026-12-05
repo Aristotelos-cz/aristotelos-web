@@ -93,14 +93,20 @@ a v záznamu jsou smyšlená (Jana N., Petr K., Lucie M., Tomáš H., Eva S., On
 
 Platí pravidla z [vzhledu a rozvržení](vzhled-a-rozvrzeni.md). Krátký záznam pod sítí je vidět jen na oknech vysokých
 aspoň 900 px, tři čísla v úvodu od 800 px. Pod 760 px výšky se schovají vysvětlivky u nápisů vstupy a výstupy a popisy
-karet a popis v rámečku se zkrátí na jeden řádek. Na šířce 1001–1199 px se schová počítadlo kombinací. Na telefonu jsou
-vstupy, AristoTelos a výstupy pod sebou. Ve schématu záloh se pod 760 px výšky schová poznámka o instalaci u zákazníka,
-na telefonu jsou rámečky pod sebou bez spojnic.
+karet a popis v rámečku se zkrátí na jeden řádek. Na šířce 1001–1199 px se schová počítadlo kombinací. Ve schématu záloh se
+pod 760 px výšky schová poznámka o instalaci u zákazníka.
+
+Telefon (do 700 px): čáry ze schémat by byly příliš drobné, proto jsou rámečky pod sebou a mezi nimi svislé toky
+(pohyblivé čárkované čáry, třídy `zv-stred`, `zl-m`, `iz-svisle`, animace `tok-dolu` a `tok-nahoru`). V úvodu jsou vstupy
+a výstupy ve dvou sloupcích, nad AristoTelem a pod ním teče tok a postupně se rozsvěcí jeden vstup a jeden výstup
+(`zv-aktivni`). Ve schématu záloh teče tok podle kroku (ukládání modře, zálohy oranžově se zámky, obnova zeleně nahoru,
+při výpadku červený křížek) a rámečky záloh mají jen „Lokalita 2“ a „Lokalita 3“.
 
 Strom napojení na počítači: spodní řádek s průběhem importu a způsobem napojení je vidět vždy. Pod 800 px výšky zmizí
 terminály v kartách, pod 680 px i větve stromu a kroužek importů. Na šířce 1001–1365 px zmizí kroužek importů, pod
 1200 px jsou karty ve dvou řadách bez stromu a terminálů. Na tabletu jsou karty ve čtyřech sloupcích, na telefonu
-ve dvou bez terminálů a bez bočních rámečků.
+ve dvou bez terminálů a bez bočních rámečků. Na telefonu místo nich teče tok mezi API a kartami (u vstupu nahoru,
+u výstupu dolů) a pod kartami je jeden terminál s průběhem právě napojovaného systému (`iz-terminal-m`).
 
 ## Když se varianta schválí
 
