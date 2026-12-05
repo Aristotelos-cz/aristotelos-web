@@ -711,3 +711,45 @@ main > section.pf-sekce > * { zoom: 1 !important; }
   .iz-horni .iz-box, .iz-ilustr, .iz-terminal { display: none; }
   .iz-karty { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Telefon (do 700 px): ve schématech nejsou čáry, místo nich svislé toky mezi rámečky pod sebou
+   (ZivyUvod, ZalohyDat, IntegraceZivyUvod). Barva toku je currentColor, směr třídou -dolu / -nahoru. */
+@keyframes tok-dolu { to { background-position: 0 14px; } }
+@keyframes tok-nahoru { to { background-position: 0 -14px; } }
+.zl-m, .iz-svisle, .iz-terminal-m { display: none; }
+@media (max-width: 700px) {
+  .zv-vstupy, .zv-vystupy { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .zv-vstupy li, .zv-vystupy li { padding: 0; }
+  .zv-vstupy li > div, .zv-vystupy li > div { height: 100%; transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s; }
+  .zv-vstupy li.zv-aktivni > div { border-color: var(--barva); box-shadow: 0 0 0 3px color-mix(in srgb, var(--barva) 16%, transparent); }
+  .zv-vystupy li.zv-aktivni > div { border-color: #FF6633; background: #FFF6F2; box-shadow: 0 0 0 3px rgba(255, 102, 51, 0.14); }
+  .zv-vstupy strong { align-items: flex-start; }
+  .zv-vstupy .zv-tecka { margin-top: 0.42em; }
+  .zv-vystupy strong { flex-wrap: wrap; }
+  .zv-vystupy em { flex-basis: 100%; margin-left: 0; }
+  .zv-stred { min-height: 150px; }
+  .zv-stred::before, .zv-stred::after { content: ''; position: absolute; left: 50%; width: 2px; height: 34px; transform: translateX(-50%); background: repeating-linear-gradient(to bottom, currentColor 0 5px, transparent 5px 14px); background-size: 100% 14px; animation: tok-dolu 0.7s linear infinite; }
+  .zv-stred::before { top: 0; color: #006E99; }
+  .zv-stred::after { bottom: 0; color: #FF6633; }
+  .zv-pauza .zv-stred::before, .zv-pauza .zv-stred::after { animation-play-state: paused; }
+
+  .zl-schema { grid-template-areas: "a a" "m1 m1" "b b" "m2 m3" "d e"; row-gap: 0; }
+  .zl-m { display: block; position: relative; justify-self: center; width: 2px; height: 24px; color: #C5D0D9; background: repeating-linear-gradient(to bottom, #C5D0D9 0 3px, transparent 3px 7px); }
+  .zl-m-dolu, .zl-m-nahoru { background: repeating-linear-gradient(to bottom, currentColor 0 5px, transparent 5px 14px); background-size: 100% 14px; animation: tok-dolu 0.7s linear infinite; }
+  .zl-m-nahoru { animation-name: tok-nahoru; }
+  .zl-m-chyba { background: repeating-linear-gradient(to bottom, #F5B5AC 0 3px, transparent 3px 7px); }
+  .zl-m-chyba::after { content: '✕'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 18px; height: 18px; border-radius: 50%; background: #B42318; color: #FFFFFF; font-size: 11px; line-height: 18px; text-align: center; }
+  /* Úzké rámečky záloh: bez „· Česko“ (to říká štítek „data v Česku“) a stav se smí zalomit */
+  .zl-zaloha .zl-zeme { display: none; }
+  .zl-stav { white-space: normal; }
+  .zl-m-zamek { position: absolute; left: 8px; top: 50%; width: 12px; height: 14px; transform: translateY(-50%); animation: zl-puls 1.2s ease-in-out infinite; }
+
+  .iz-svisle { display: block; align-self: center; width: 2px; height: 26px; margin: -2px 0; background: repeating-linear-gradient(to bottom, #C5D0D9 0 3px, transparent 3px 7px); }
+  .iz-svisle-dolu, .iz-svisle-nahoru { background: repeating-linear-gradient(to bottom, currentColor 0 5px, transparent 5px 14px); background-size: 100% 14px; animation: tok-dolu 0.7s linear infinite; }
+  .iz-svisle-nahoru { animation-name: tok-nahoru; }
+  .iz-terminal-m { display: flex; flex-direction: column; min-height: calc(5 * 1.5em + 14px); padding: 6px 10px; border-left: 3px solid; border-radius: 8px; background: #0E1A24; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11px; line-height: 1.5; color: #C3CED7; transition: border-color 0.3s; }
+  .iz-terminal-m > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .iz-terminal-m-hlava { display: flex; align-items: center; gap: 6px; color: #FFFFFF; font-weight: 600; }
+}
+@media (max-width: 400px) { .iz-karta-pruh { letter-spacing: 0; padding-left: 8px; } .iz-stitek { gap: 4px; } }
+
