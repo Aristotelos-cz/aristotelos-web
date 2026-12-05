@@ -78,15 +78,16 @@ a v záznamu jsou smyšlená (Jana N., Petr K., Lucie M., Tomáš H., Eva S., On
 
 ## Pohyb a přístupnost
 
-- Úvod a řídicí panel nemají tlačítko pro zastavení, obchod ho v prosinci 2026 nechtěl. Kdo má v systému zapnuté
-  omezení pohybu, tomu se nespustí vůbec (třída `zv-pauza`) a vidí klidný obrázek. Pozor: přístupnostní pravidlo
-  WCAG 2.2.2 chce u pohybu delšího než 5 sekund možnost ho zastavit, bez tlačítka ho úvod nesplňuje.
-- Schéma záloh má vlastní tlačítko „Pozastavit“ (třída `zl-pauza`), kliknutí na krok schéma zastaví na tomto kroku.
-  Kdo má omezení pohybu, tomu se samo nespustí a může ho spustit tlačítkem.
+- Žádná animace (úvod, řídicí panel, schéma záloh, strom napojení) nemá tlačítko pro zastavení, obchod je
+  v prosinci 2026 nechtěl. Kdo má v systému zapnuté omezení pohybu, tomu se nespustí vůbec (třídy `zv-pauza`,
+  `zl-pauza`, `iz-pauza`) a vidí klidný obrázek. Pozor: přístupnostní pravidlo WCAG 2.2.2 chce u pohybu delšího
+  než 5 sekund možnost ho zastavit, bez tlačítka ho animace nesplňují.
+- Ve schématu záloh jde kliknutím na krok přeskočit na tento krok, animace pak pokračuje dál. S omezením pohybu
+  jde schéma takto proklikat ručně.
 - Síť a předpověď mají textový popis pro čtečky obrazovky, pohyblivé záznamy čtečky nehlásí.
 - Schéma záloh čtečky nečtou, fakta jsou v textu vedle něj a popis kroku pod schématem.
-- Strom napojení má vlastní tlačítko „Pozastavit“ (třída `iz-pauza`). Karty systémů jsou seznam, který čtečky přečtou;
-  terminály, větve a průběh importu jsou jen obrázek a čtečky je nečtou.
+- Ve stromu napojení jsou karty systémů seznam, který čtečky přečtou; terminály, větve a průběh importu jsou jen
+  obrázek a čtečky je nečtou.
 
 ## Rozvržení
 
