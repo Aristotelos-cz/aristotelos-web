@@ -55,7 +55,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="cs">
       <body>
         <a href="#obsah" className="skip-link">Přeskočit na obsah</a>
-        <SiteHeader />
+        <SiteHeader zkusebni={!INDEXABLE} />
         <main id="obsah">{children}</main>
         <SiteFooter />
         <JsonLd data={organization} />
