@@ -543,7 +543,7 @@ main > section.pf-sekce > * { zoom: 1 !important; }
 .zl-stav-obnova { border-color: #F1D27A !important; background: #FFF6DB !important; }
 .zl-stav-obnova b { color: #7A5600; }
 .zl-schema { display: grid; grid-template-columns: minmax(0, 0.9fr) clamp(24px, 7%, 56px) minmax(0, 1.15fr) clamp(32px, 9%, 72px) minmax(0, 1fr); grid-template-rows: 1fr 1fr; grid-template-areas: "a c1 b c2 d" "a c1 b c2 e"; align-items: center; height: clamp(168px, 30vh, 250px); margin: 12px 16px 0; padding: 0 12px; border-radius: 12px; background: #FBFCFD; background-image: radial-gradient(#DCE3E9 1px, transparent 1px); background-size: 16px 16px; }
-.zl-uzel { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; background: #FFFFFF; border: 1px solid #DCE3E9; border-radius: 10px; transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s; }
+.zl-uzel { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; text-align: center; background: #FFFFFF; border: 1px solid #DCE3E9; border-radius: 10px; transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s; }
 .zl-uzel strong { font-size: 13.5px; font-weight: 600; line-height: 1.25; color: #0E1A24; }
 .zl-uzel > span { font-size: 12px; line-height: 1.35; color: #4A5866; }
 .zl-uzel em { font-style: normal; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase; color: #5B6B78; }
