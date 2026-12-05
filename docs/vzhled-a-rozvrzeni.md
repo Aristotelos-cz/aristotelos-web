@@ -23,7 +23,7 @@ Jak to funguje v `src/app/globals.css`:
 - Mezery a velikost nadpisů v úvodech řídí třídy `hero-*` (úvodní stránka a podstránky) a `kalk-*` (kalkulačky),
   nadpisy částí používají `clamp(…, min(…vw, …vh), …)`.
 - Animované úvody zkušebních variant (`zv-*`, `iz-*`) schovávají na nízkých a užších oknech doplňkové části,
-  popis je v [variantě úvodní stránky](varianta-uvodu.md#rozvržení).
+  popis je v [animované verzi webu](varianta-uvodu.md#rozvržení).
 
 Výjimka je Přehled funkcí: úvod je nízký, aby byly záložky fází vidět hned po otevření, a katalog je delší než obrazovka,
 protože funkce se nezbalují. Ostatní části té stránky (role, výzva k ukázce) pravidlo dodržují.
@@ -44,6 +44,15 @@ Kontrolu dělá `scripts/kontrola-obrazovek.mjs` (projde všechny stránky z `PA
 npm run build && npm start                      # web na http://localhost:3000
 npm install --no-save playwright && npx playwright install chromium   # jednou, Playwright není v závislostech
 node scripts/kontrola-obrazovek.mjs             # nebo s adresou a velikostmi: … http://localhost:3000 1470x835,390x700
+```
+
+Zkušební adresa má v hlavičce navíc přepínač verzí a animované varianty, proto kontrolu spusťte i na zkušebním
+sestavení (proměnná musí platit pro sestavení i spuštění, jinak se varianty nepřepínají):
+
+```bash
+export SITE_INDEXING=off
+npm run build && npm start
+node scripts/kontrola-obrazovek.mjs
 ```
 
 Chyby (úvod přesahuje nebo je pod ním vidět další část, část nižší než obrazovka, přetečení do šířky) ukončí skript
@@ -70,7 +79,8 @@ Když se část na nízkém nebo užším okně nevejde, nemění se text, ale r
 
 ## Seznamy a texty v částech
 
-- Na stránce Od předpovědi po mzdy má každá část osm bodů a každý bod má dva řádky, aby řádky seznamu byly stejně vysoké.
+- Na stránce Od předpovědi po mzdy má každá část osm bodů (mobilní aplikace šest) a každý bod má dva řádky,
+  aby řádky seznamu byly stejně vysoké.
 - Časté otázky jsou na širších obrazovkách ve dvou sloupcích (`faq-mrizka`), aby se část vešla na obrazovku.
 
 ## Kalkulačky
@@ -78,6 +88,17 @@ Když se část na nízkém nebo užším okně nevejde, nemění se text, ale r
 Obě kalkulačky mají zadání i výsledek na stejném místě a ve stejné velikosti, aby při přepínání nic neposkakovalo:
 nadpis a úvodní věta na jeden řádek, kalkulačka vysoká jako okno, nejvýš 800 px. Na oknech nižších než 800 px se schovají
 nápovědy u polí (`kalk-napoveda`), pod 700 px i posuvníky (`kalk-posuvnik`).
+
+## Přístupnost
+
+- Odkaz „Přeskočit na obsah“ (`skip-link`) je první prvek stránky a vede na `<main id="obsah">`.
+- Prvek vybraný klávesnicí má výrazný obrys (`:focus-visible`). Tlačítka (Menu, Domluvit ukázku, otázky v častých
+  otázkách, tlačítka v úvodech) mají aspoň 44 px na výšku.
+- Menu: nabídky mají `aria-expanded`, zavřou se klávesou Escape, aktuální stránka má `aria-current`.
+- Obrázky mají popis v `alt`, ozdobné prvky `aria-hidden`. Časté otázky jsou `<details>`, ovládají se i klávesnicí.
+- Pohyb: kdo má v systému zapnuté omezení pohybu (`prefers-reduced-motion`), tomu se animace samy nespustí.
+  Animované části mají tlačítko pro zastavení, popis v [animované verzi webu](varianta-uvodu.md#pohyb-a-přístupnost).
+- Jazyk stránky je čeština (`lang="cs"`).
 
 ## Přehled funkcí
 

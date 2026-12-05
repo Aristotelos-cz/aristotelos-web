@@ -1,7 +1,9 @@
 # Formuláře a e-maily
 
 Web má dva funkční formuláře, oba na stránkách kalkulaček. Formulář „Domluvit ukázku“ na úvodní stránce (`#demo`
-v `Main.tsx`) je zatím jen vzhled: tlačítko „Odeslat žádost“ nic nedělá. Napojení je v seznamu před spuštěním v README.
+v `Main.tsx`) je zatím jen vzhled: tlačítko „Odeslat žádost o ukázku“ nic nedělá. Napojení je v seznamu před spuštěním
+v README; pole formuláře (jméno, firma, e-mail, telefon, odvětví, počet pracovníků, zpráva) už popisuje
+[Ochrana osobních údajů](stranky.md#ochrana-osobních-údajů).
 
 | Formulář | API | Zájemci přijde | Obchodu přijde |
 | --- | --- | --- | --- |

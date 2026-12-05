@@ -1,4 +1,4 @@
-# Varianta úvodní stránky
+# Animovaná verze webu (zkušební)
 
 Zkušební web má dvě verze k porovnání: původní (1) a animovanou (2), přepínají se v hlavičce (viz níže). Animovaná
 verze má dvě vlastní stránky: `/varianta-uvodu` (úvodní stránka s živým řídicím panelem) a `/varianta-integrace`
@@ -54,8 +54,8 @@ adresách vrací animované varianty: `/` → `/varianta-uvodu`, `/integrace-a-a
 v prohlížeči se nemění, takže menu, logo i odkazy vedou dál do zvolené verze. Ostatní stránky jsou v obou verzích stejné.
 Kolegům stačí poslat jeden odkaz. Na aristotelos.com se přepínač nikdy neukáže a proxy tam nic nepřepisuje.
 Aby se přepínač vešel a hlavička zůstala na jednom řádku (73 px), je hlavička zkušebního webu o něco širší a menu
-těsnější (třída `site-header-zkusebni`). Lokálně přepínač uvidíte, když web sestavíte a spustíte s proměnnou prostředí
-`SITE_INDEXING` nastavenou na off.
+těsnější (třída `site-header-zkusebni`). Lokálně přepínač uvidíte, když web sestavíte i spustíte s proměnnou prostředí
+`SITE_INDEXING` nastavenou na off (při sestavení se ukáže přepínač, při spuštění podle ní přepisuje `src/proxy.ts`).
 
 Čísla v animacích jsou ilustrační a panel to říká („Ukázka výpočtu · ilustrační data“). Jména pracovníků v časové ose
 a v záznamu jsou smyšlená (Jana N., Petr K., Lucie M., Tomáš H., Eva S., Ondřej D.). AristoTelos se nepopisuje jako AI agenti: plán počítá matematický model.

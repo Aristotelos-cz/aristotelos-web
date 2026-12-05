@@ -33,17 +33,21 @@ zapnuté. Po připojení domény aristotelos.com na Vercelu stačí web znovu na
 ## Kontroly před nahráním
 
 ```bash
-npm test             # výpočet kalkulaček
+npm test             # výpočet kalkulaček a křížová kontrola obsahu
 npm run typecheck
 npm run lint
 npm run build        # musí projít bez chyb, jinak Vercel nenasadí
-node scripts/kontrola-dokumentace.mjs   # odkazy, cesty a názvy v dokumentaci existují v kódu
+node scripts/kontrola-dokumentace.mjs   # odkazy, kotvy, cesty a názvy v dokumentaci existují v kódu
 ```
 
 Potřebujete Node.js 22.18 nebo novější: testy spouštějí TypeScript přímo v Node.js. Samotný Next.js by stačil s 20.9.
 
-Kontrola dokumentace najde jen to, co v kódu chybí (přejmenovaný soubor, smazanou konstantu, rozbitý odkaz). Jestli
-dokument správně popisuje chování, je potřeba ověřit při každé změně ručně.
+`npm test` spouští i křížovou kontrolu `tests/soulad.test.mjs`: `PAGES` a `COMPONENTS` mají stejné adresy a každá
+je v [přehledu stránek](stranky.md), text častých otázek v komponentě je stejný jako ve `faq.json`, počty v přehledu
+funkcí odpovídají katalogu, telefon a e-mail jsou všude stejné, odkazy vedou na existující stránky, oblasti a dokumenty.
+
+Kontrola dokumentace najde jen to, co v kódu chybí (přejmenovaný soubor, smazanou konstantu, kotvu, rozbitý odkaz).
+Jestli dokument správně popisuje chování, je potřeba ověřit při každé změně ručně.
 
 Po změně vzhledu nebo textů navíc kontrola rozvržení v 11 velikostech okna, viz
 [vzhled-a-rozvrzeni.md](vzhled-a-rozvrzeni.md#kontrola-v-11-velikostech-okna).
@@ -56,6 +60,22 @@ do víc souborů, které na sobě závisí, nahrávejte je v takovém pořadí, 
 o chybě nasazení.
 
 Po nahrání ověřte, že Vercel nasazení dokončil (stav commitu na GitHubu je „success“), a projděte změnu na zkušební adrese.
+
+## Nahrání z cloudové relace
+
+Postup pro AI asistenta, který pracuje v cloudu: `git push` odtud nejde a z cloudu nejsou dostupné ani API GitHubu
+a adresy `*.vercel.app` (čtení souborů z `raw.githubusercontent.com` funguje). Nahrává se proto přes webové rozhraní
+GitHubu v Chrome uživatele, kde je uživatel přihlášený. Hesla ani ověřovací kódy asistent nezadává.
+
+1. Rozdělte změnu na commity, které každý sám projde sestavením (viz výše). Jeden commit = jedna složka.
+2. Soubory zkopírujte do `/mnt/user-data/uploads/aristotelos-web/<stejná cesta>` a nahrajte na
+   `github.com/Aristotelos-cz/aristotelos-web/upload/main/<složka>` do pole „choose your files“.
+   Před potvrzením zkontrolujte, že seznam nahraných souborů přesně odpovídá, a napište popis commitu.
+3. Složky s hranatými závorkami (`[[...slug]]`) přes nahrání nejdou: soubor upravte na stránce `/edit/main/<cesta>`
+   (vložte celý nový obsah do editoru), potvrďte „Commit changes…“ a v dialogu počkejte, až se načte, než ho odešlete.
+4. Ověřte: hashe souborů v `git/trees/main` se shodují s `git hash-object` místních souborů, stav commitu
+   (`commits/<sha>/status`) je „success“ a změna je vidět na https://aristotelos-web.vercel.app (ověřujte v Chrome
+   nebo v cloudovém prohlížeči). Nakonec zavřete své záložky.
 
 ## Co je v repozitáři záměrně jinak
 

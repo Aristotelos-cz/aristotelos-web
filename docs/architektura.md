@@ -1,8 +1,10 @@
 # Architektura
 
-Web je Next.js 16 (App Router) s Reactem 19 na Vercelu. Všech 19 stránek se vygeneruje staticky při sestavení,
-na serveru běží jen dvě API pro formuláře kalkulaček. Obsah je zatím v kódu a v JSON souborech, napojení na Sanity
-je v plánu (proměnné jsou připravené v `.env.example`, kód je zatím nepoužívá).
+Web je Next.js 16 (App Router) s Reactem 19 na Vercelu. Všech 19 stránek se vygeneruje staticky při sestavení.
+Na serveru běží jen dvě API pro formuláře kalkulaček a na zkušební adrese přepis dvou adres podle zvolené verze webu
+(`src/proxy.ts`, Next.js 16 tak nazývá dřívější middleware). Obsah je zatím v kódu a v JSON souborech, napojení na Sanity
+je v plánu (proměnné jsou připravené v `.env.example`, kód je zatím nepoužívá). Co je na které stránce:
+[stránky webu](stranky.md).
 
 ## Mapa souborů
 
@@ -12,7 +14,7 @@ je v plánu (proměnné jsou připravené v `.env.example`, kód je zatím nepou
 | `src/app/[[...slug]]/page.tsx` | Jediná trasa pro všechny stránky: mapa `COMPONENTS` (adresa → komponenta), metadata z `PAGES`, strukturovaná data FAQPage z `faq.json`. Neznámá adresa vrátí 404 (`dynamicParams = false`) |
 | `src/lib/site.ts` | Adresa webu `SITE_URL`, přepínač indexování `INDEXABLE`, seznam stránek `PAGES` (adresa, titulek, popis, `noindex`) |
 | `src/components/pages/` | Obsah stránek, jedna komponenta na stránku |
-| `src/components/SiteHeader.tsx`, `SiteFooter.tsx` | Hlavička s menu a patička |
+| `src/components/SiteHeader.tsx`, `SiteFooter.tsx` | Hlavička s menu a patička, viz [hlavička a menu](#hlavička-a-menu) |
 | `src/components/FaqSekce.tsx` | Časté otázky vykreslené přímo z `faq.json` (stránky kalkulaček) |
 | `src/components/JsonLd.tsx` | Vložení strukturovaných dat (schema.org) do stránky |
 | `src/components/KalkulackaInteraktivni.tsx`, `PrepinacOboru.tsx` | Kalkulačky úspor, viz [kalkulacky.md](kalkulacky.md) |
@@ -29,11 +31,13 @@ je v plánu (proměnné jsou připravené v `.env.example`, kód je zatím nepou
 | `src/app/api/business-case/`, `src/app/api/shrnuti/` | Formuláře kalkulaček, viz [formulare-a-emaily.md](formulare-a-emaily.md) |
 | `src/app/robots.ts`, `sitemap.ts`, `llms.txt/route.ts` | robots.txt, mapa webu, přehled pro AI asistenty |
 | `src/app/not-found.tsx` | Stránka 404 s odkazy na hlavní stránky |
+| `src/app/icon.svg` | Ikona webu v záložce prohlížeče |
 | `src/app/globals.css` | Globální styly a pravidla rozvržení podle výšky okna, viz [vzhled-a-rozvrzeni.md](vzhled-a-rozvrzeni.md) |
 | `src/assets/fonts/` | Písmo Schibsted Grotesk pro PDF (licence OFL v `OFL.txt`) |
 | `public/brand/`, `public/logos/`, `public/screens/` | Logo AristoTela, loga zákazníků, snímky aplikace |
 | `next.config.ts` | Bezpečnostní hlavičky, soubory přibalené k API, přesměrování starých adres (zatím prázdné) |
 | `tests/odhadUspor.test.mjs` | Testy výpočtu kalkulaček |
+| `tests/soulad.test.mjs` | Křížová kontrola: stránky, časté otázky, počty funkcí, kontakty, odkazy a dokumentace souhlasí mezi sebou |
 | `scripts/kontrola-obrazovek.mjs`, `kontrola-dokumentace.mjs` | Kontrola rozvržení v prohlížeči a kontrola dokumentace proti kódu |
 | `docs/` | Tato dokumentace |
 | `AGENTS.md` | Upozornění pro AI asistenty od Next.js; zapisuje ho `next dev`, ručně se neupravuje |
@@ -55,10 +59,24 @@ Postup pro novou stránku:
 4. Odkaz v menu (`SiteHeader.tsx`: nabídky `PRODUKT` a `RESENI`, samostatné odkazy `PRED` a `ZA`), v patičce
    (`SiteFooter.tsx`) a případně v `not-found.tsx`.
 5. Časté otázky: záznam v `faq.json` pod adresou stránky, viz [obsah-a-texty.md](obsah-a-texty.md#časté-otázky).
-6. Kontroly z [nasazeni-a-kontroly.md](nasazeni-a-kontroly.md#kontroly-před-nahráním).
+6. Řádek v [přehledu stránek](stranky.md) (test `npm test` to hlídá).
+7. Kontroly z [nasazeni-a-kontroly.md](nasazeni-a-kontroly.md#kontroly-před-nahráním).
 
-Stránka, která nemá být ve vyhledávačích (dnes Ochrana osobních údajů a zkušební `/varianta-uvodu`), dostane v `PAGES` `noindex: true`:
-vypadne z mapy webu i z `llms.txt` a má značku noindex.
+Stránka, která nemá být ve vyhledávačích (dnes Ochrana osobních údajů a zkušební `/varianta-uvodu` a `/varianta-integrace`),
+dostane v `PAGES` `noindex: true`: vypadne z mapy webu i z `llms.txt` a má značku noindex.
+
+## Hlavička a menu
+
+`SiteHeader.tsx` (v `layout.tsx` na každé stránce): logo, menu a tlačítko „Domluvit ukázku“ (vede na formulář `/#demo`).
+
+- Menu: nabídka Produkt (`PRODUKT`: Od předpovědi po mzdy, Přehled funkcí), odkazy `PRED` (Mobilní aplikace,
+  Integrace a API), nabídka Řešení (`RESENI`: pět typů provozu) a odkazy `ZA` (Reference, Bezpečnost, O nás,
+  Kalkulačka úspor). Aktuální stránka má `aria-current` a oranžové podtržení.
+- Nabídky se zavřou klávesou Escape, kliknutím mimo ně a po přechodu na jinou stránku.
+- Od šířky 1200 px je hlavička přichycená nahoře a vysoká 73 px (`--hlavicka`). Pod 1200 px je menu i tlačítko
+  pod tlačítkem „Menu“, viz [vzhled a rozvržení](vzhled-a-rozvrzeni.md#pravidlo-jedna-část--jedna-obrazovka).
+- Na zkušební adrese je navíc přepínač verzí webu (`zkusebni`, `PrepinacVerzi.tsx`), viz
+  [animovaná verze webu](varianta-uvodu.md#přepínač-verzí-pro-kolegy).
 
 ## Vyhledávače a AI asistenti
 
