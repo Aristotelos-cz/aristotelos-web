@@ -42,7 +42,7 @@ const SYSTEMY: System[] = [
     log: ['> soubor prodeje.csv', '35 prodejen ✓', 'návštěvnost ✓', 'potřeba pracovníků ✓'] },
   { nazev: 'Docházkový systém', popis: 'příchody a odchody online', detail: 'příchody a odchody online, např. Astea', smer: 'in', stitek: '↓ vstup', oblast: 'stavy zaměstnanců', zpusob: 0, barva: '#5B6B78', ikona: 'hodiny',
     log: ['> příchody online', '41 z 42 podle plánu', '1 nemoc → záskok', 'porovnání s plánem ✓'] },
-  { nazev: 'Mzdový systém', popis: 'například SAP', detail: 'odpracovaný čas, příplatky, odměny', smer: 'out', stitek: '↑ výstup', oblast: 'reporty', zpusob: 2, barva: '#C2410C', ikona: 'mzdy',
+  { nazev: 'Mzdový systém', popis: 'například SAP, OKbase', detail: 'odpracovaný čas, příplatky, odměny', smer: 'out', stitek: '↑ výstup', oblast: 'reporty', zpusob: 2, barva: '#C2410C', ikona: 'mzdy',
     log: ['> uzávěrka měsíce', 'odpracovaný čas ✓', 'příplatky, odměny ✓', 'export do SAP ✓'] },
   { nazev: 'Datový sklad a BI', popis: 'výsledky reportů', detail: 'výsledky všech reportů', smer: 'out', stitek: '↑ výstup', oblast: 'reporty', zpusob: 0, barva: '#8A6A00', ikona: 'graf',
     log: ['> výsledky reportů', 'dodržení plánu ✓', 'přesčasy a KPI ✓', 'export do skladu ✓'] },
