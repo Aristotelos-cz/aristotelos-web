@@ -167,7 +167,7 @@ export default function IntegraceApiPage({ bezUvodu = false }: { bezUvodu?: bool
 </div>
 <div style={{ background: "#FFFFFF", border: "1px solid #DCE3E9", borderRadius: "12px", padding: "clamp(16px, 2.6vh, 28px)", display: "flex", flexDirection: "column", gap: "10px" }}>
 <h3 style={{ margin: "0", fontSize: "1.2rem", fontWeight: "600" }}>Mzdy</h3>
-<p style={{ margin: "0", fontSize: "15.5px", color: "#4A5866" }}>Odpracovaný čas, příplatky a odměny po uzavření měsíce, například do SAP.</p>
+<p style={{ margin: "0", fontSize: "15.5px", color: "#4A5866" }}>Odpracovaný čas, příplatky a odměny po uzavření měsíce, například do SAP nebo OKbase.</p>
 </div>
 <div style={{ background: "#FFFFFF", border: "1px solid #DCE3E9", borderRadius: "12px", padding: "clamp(16px, 2.6vh, 28px)", display: "flex", flexDirection: "column", gap: "10px" }}>
 <h3 style={{ margin: "0", fontSize: "1.2rem", fontWeight: "600" }}>Datový sklad a BI</h3>
