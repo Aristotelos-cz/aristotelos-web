@@ -10,7 +10,11 @@ export const INDEXABLE =
     (!process.env.VERCEL_ENV ||
       (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL === new URL(SITE_URL).host)))
 
-export type PageInfo = { path: string; title: string; description: string; noindex?: boolean }
+// Verze webu = nasazení na Vercelu. Vepíše se při sestavení do každé stránky i do /verze.json; otevřená stránka
+// podle ní pozná, že mezitím přišla nová verze, a sama se obnoví (HlidacVerze.tsx). Lokálně je prázdná a hlídač nic nedělá.
+export const VERZE_WEBU = process.env.VERCEL_DEPLOYMENT_ID || process.env.VERCEL_GIT_COMMIT_SHA || ''
+
+export type PageInfo ={ path: string; title: string; description: string; noindex?: boolean }
 
 export const PAGES: PageInfo[] = [
   { path: '/', title: 'Plánování směn a docházka', description: 'AristoTelos naplánuje směny za hodiny místo dnů, vždy podle zákoníku práce. Docházka, mobilní aplikace pro iOS a Android a otevřené API.' },
