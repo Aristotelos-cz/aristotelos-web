@@ -3,7 +3,8 @@
 Na adrese `/varianta-uvodu` je zkušební podoba úvodní stránky s živým řídicím panelem. Současná úvodní stránka `/`
 zůstává beze změny, aby šly obě verze porovnat. Varianta je skrytá: má značku noindex a není v menu, v mapě webu
 ani v `llms.txt`. Návrh vznikl na plátně [Web AT – živý řídicí panel](https://claude.ai/artifact/3aYTEX8hepjPFG7HykE3YG)
-(varianta A2) podle videí s „řídicími panely“ AI agentů.
+(varianta A2) podle videí s „řídicími panely“ AI agentů. Plátno teď ukazuje vedle sebe obě verze k porovnání,
+„1 · Dnešní web“ (snímek dnešní stránky) a „2 · Živý úvod a zálohy (A2)“; starší návrhy A, B a C jsou níž v archivu.
 
 ## Co na stránce je
 
@@ -28,6 +29,14 @@ ani v `llms.txt`. Návrh vznikl na plátně [Web AT – živý řídicí panel](
    zálohy. Stejná část je i na stránce Bezpečnost (bez čísla karty). Fakta jsou v [obsahu a textech](obsah-a-texty.md#tvrzení-na-webu).
 4. Dál beze změny všechny ostatní části úvodní stránky (od loga zákazníků po formulář pro ukázku).
 
+## Přepínač verzí pro kolegy
+
+Na zkušební adrese (když `INDEXABLE` je false, tedy na `*.vercel.app` a v náhledových nasazeních) plave na `/`
+i na `/varianta-uvodu` dole uprostřed lišta „Verze: 1 Dnešní web | 2 Živý úvod a zálohy“ (`PrepinacVerzi.tsx`).
+Kolegům stačí poslat jeden odkaz a přepínají jedním kliknutím. Na aristotelos.com se lišta nikdy neukáže,
+na ostatních stránkách také ne. Je pevně umístěná, takže nemění výšku částí. Lokálně ji uvidíte,
+když web sestavíte a spustíte s proměnnou prostředí `SITE_INDEXING` nastavenou na off.
+
 Čísla v animacích jsou ilustrační a panel to říká („Ukázka výpočtu · ilustrační data“). Jména pracovníků v časové ose
 a v záznamu jsou smyšlená (Jana N., Petr K., Lucie M., Tomáš H., Eva S., Ondřej D.). AristoTelos se nepopisuje jako AI agenti: plán počítá matematický model.
 
@@ -37,9 +46,10 @@ a v záznamu jsou smyšlená (Jana N., Petr K., Lucie M., Tomáš H., Eva S., On
 | --- | --- |
 | `src/components/ZivyUvod.tsx` | Úvod se sítí a řídicí panel, animace a jejich stav |
 | `src/components/ZalohyDat.tsx` | Zabezpečený cloud a zálohy, schéma po krocích; použitý i na stránce Bezpečnost |
+| `src/components/PrepinacVerzi.tsx` | Lišta „Verze 1 / 2“ na zkušební adrese, vkládá ji `src/app/[[...slug]]/page.tsx` |
 | `src/components/pages/MainVarianta.tsx` | Stránka: `ZivyUvod`, `ZalohyDat` a pod nimi úvodní stránka bez vlastního úvodu |
 | `src/components/pages/Main.tsx` | Úvodní stránka; s `bezUvodu` vynechá svůj úvod |
-| `src/app/globals.css` | Třídy `zv-*` (úvod a řídicí panel) a `zl-*` (zálohy) |
+| `src/app/globals.css` | Třídy `zv-*` (úvod a řídicí panel), `zl-*` (zálohy) a `pv*` (přepínač verzí) |
 
 ## Pohyb a přístupnost
 
@@ -62,5 +72,6 @@ na telefonu jsou rámečky pod sebou bez spojnic.
 1. V `src/components/pages/Main.tsx` nahradit úvod komponentou `ZivyUvod` (nebo na adresu `/` dát `MainVarianta`).
    Část `ZalohyDat` na stránce Bezpečnost zůstává, na úvodní stránku ji přidat podle toho, zda ji tam chcete.
 2. Zrušit adresu `/varianta-uvodu` v `PAGES` (`src/lib/site.ts`) a v `COMPONENTS` (`src/app/[[...slug]]/page.tsx`),
-   smazat `MainVarianta.tsx` a tuto stránku dokumentace a upravit odkazy na ni.
+   smazat `MainVarianta.tsx`, přepínač verzí (`PrepinacVerzi.tsx`, jeho řádek v `page.tsx` a třídy `pv*`)
+   a tuto stránku dokumentace a upravit odkazy na ni.
 3. Kontroly z [nasazení a kontrol](nasazeni-a-kontroly.md#kontroly-před-nahráním).

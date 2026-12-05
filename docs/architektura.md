@@ -18,6 +18,7 @@ je v plánu (proměnné jsou připravené v `.env.example`, kód je zatím nepou
 | `src/components/KalkulackaInteraktivni.tsx`, `PrepinacOboru.tsx` | Kalkulačky úspor, viz [kalkulacky.md](kalkulacky.md) |
 | `src/components/PrehledFunkciSeznam.tsx` | Hledání a katalog na stránce Přehled funkcí, viz [prehled-funkci.md](prehled-funkci.md) |
 | `src/components/ZivyUvod.tsx`, `src/components/pages/MainVarianta.tsx` | Zkušební varianta úvodní stránky s živým řídicím panelem, viz [varianta-uvodu.md](varianta-uvodu.md) |
+| `src/components/PrepinacVerzi.tsx` | Přepínač verzí úvodní stránky, jen na zkušební adrese, viz [varianta-uvodu.md](varianta-uvodu.md) |
 | `src/components/ZalohyDat.tsx` | Část Zabezpečený cloud a zálohy se schématem po krocích (stránka Bezpečnost a varianta úvodní stránky) |
 | `src/content/faq.json` | Časté otázky podle adresy stránky |
 | `src/content/prehled-funkci.json` | Katalog funkcí: fáze, oblasti, funkce, role |
