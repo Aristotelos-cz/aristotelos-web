@@ -36,7 +36,8 @@ Patička odkazuje na všechny stránky z menu kromě úvodní a navíc na Ochran
 
 - **Úvod** je první část každé stránky a musí být celý vidět bez posouvání, viz [vzhled a rozvržení](vzhled-a-rozvrzeni.md).
 - **Závěrečný pás** „Ukážeme vám …“ s tlačítkem Domluvit ukázku je na všech podstránkách kromě kalkulaček a Ochrany
-  osobních údajů. Má `id="demo"`, takže na něj vedou odkazy na `#demo` v úvodu stránky.
+  osobních údajů. Má `id="demo"`, takže na něj vedou odkazy na `#demo` v úvodu stránky. Tlačítko v pásu vede
+  na formulář na úvodní stránce (`/#demo`).
 - **Formulář pro ukázku** je jen na úvodní stránce (`/#demo`), vede na něj tlačítko v hlavičce. Zatím nic neodesílá,
   viz [formuláře a e-maily](formulare-a-emaily.md).
 - **Loga zákazníků** jsou v `public/logos/` (SVG, jinak PNG) a používá je úvodní stránka, Reference a stránky řešení

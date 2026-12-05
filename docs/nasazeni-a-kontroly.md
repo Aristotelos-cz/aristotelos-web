@@ -44,7 +44,8 @@ Potřebujete Node.js 22.18 nebo novější: testy spouštějí TypeScript přím
 
 `npm test` spouští i křížovou kontrolu `tests/soulad.test.mjs`: `PAGES` a `COMPONENTS` mají stejné adresy a každá
 je v [přehledu stránek](stranky.md), text častých otázek v komponentě je stejný jako ve `faq.json`, počty v přehledu
-funkcí odpovídají katalogu, telefon a e-mail jsou všude stejné, odkazy vedou na existující stránky, oblasti a dokumenty.
+funkcí odpovídají katalogu, telefon a e-mail jsou všude stejné, odkazy vedou na existující stránky, oblasti a dokumenty,
+tlačítka „Domluvit ukázku“ vedou na `#demo` nebo `/#demo` a na samotnou úvodní stránku odkazuje jen logo a stránka 404.
 
 Kontrola dokumentace najde jen to, co v kódu chybí (přejmenovaný soubor, smazanou konstantu, kotvu, rozbitý odkaz).
 Jestli dokument správně popisuje chování, je potřeba ověřit při každé změně ručně.
