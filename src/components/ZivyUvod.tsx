@@ -3,9 +3,9 @@
 // Varianta úvodní stránky s živým řídicím panelem (zkušební adresa /varianta-uvodu, viz docs/varianta-uvodu.md).
 // Úvod: text vlevo, vpravo síť „vstupy → AristoTelos → výstupy“ s počítadlem a krátkým záznamem.
 // Druhá část: řídicí panel plánovače (předpověď, pokrytí intervalů, záznam, zákoník práce, přání, provoz).
-// Všechna čísla i jména v animacích jsou ilustrační (smyšlená), panely to říkají. Pohyb jde zastavit tlačítkem
-// a při nastavení „omezit pohyb“ v systému se ukázka sama nespustí.
-import { useEffect, useReducer, useState, useSyncExternalStore } from 'react'
+// Všechna čísla i jména v animacích jsou ilustrační (smyšlená), panely to říkají. Tlačítko pro zastavení
+// obchod nechtěl (prosinec 2026); při nastavení „omezit pohyb“ v systému se ukázka nespustí vůbec.
+import { useEffect, useReducer, useSyncExternalStore } from 'react'
 
 const MONO = "'IBM Plex Mono', Menlo, monospace"
 
@@ -121,9 +121,8 @@ const omezeniPohybu = (zmena: () => void) => {
 export default function ZivyUvod() {
   const [{ t, kombinace, zaznam }, dalsiKrok] = useReducer(krok, { t: 0, kombinace: 1284116402, zaznam: POCATECNI })
   const omezit = useSyncExternalStore(omezeniPohybu, () => window.matchMedia('(prefers-reduced-motion: reduce)').matches, () => false)
-  const [volba, setVolba] = useState<boolean | null>(null)
-  const pauza = volba ?? omezit
-  const tridaPohybu = pauza ? ' zv-pauza' : volba === false ? ' zv-bezi' : ''
+  const pauza = omezit
+  const tridaPohybu = pauza ? ' zv-pauza' : ''
 
   useEffect(() => {
     if (pauza) return
@@ -184,9 +183,6 @@ export default function ZivyUvod() {
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
               <a href="#demo" style={{ display: 'inline-flex', alignItems: 'center', minHeight: '52px', padding: '0 26px', borderRadius: '8px', background: '#0072A3', color: '#FFFFFF', fontWeight: 600, fontSize: '16px', textDecoration: 'none' }}>Domluvit ukázku</a>
-              <button type="button" onClick={() => setVolba(!pauza)} aria-pressed={pauza} style={{ minHeight: '52px', padding: '0 22px', borderRadius: '8px', background: '#FFFFFF', border: '1px solid #C5D0D9', color: '#0E1A24', font: 'inherit', fontWeight: 600, fontSize: '16px', cursor: 'pointer' }}>
-                {pauza ? 'Spustit ukázku' : 'Pozastavit ukázku'}
-              </button>
             </div>
             <div className="zv-cisla">
               <div><strong>20 000+</strong><span>pracovníků ve směnách</span></div>
