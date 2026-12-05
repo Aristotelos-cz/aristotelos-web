@@ -8,8 +8,6 @@ export const STRANKY_VERZI = [
   { nazev: 'Úvod', verze: ['/', '/varianta-uvodu'] },
   { nazev: 'Integrace a API', verze: ['/integrace-a-api', '/varianta-integrace'] },
 ]
-// Dočasně pro původní page.tsx, další commit ji odstraní
-export const VERZE_UVODU = STRANKY_VERZI.flatMap((s) => s.verze).map((cesta) => ({ cesta }))
 const NAZVY_VERZI = ['Dnešní web', 'Animovaná']
 
 export default function PrepinacVerzi({ cesta }: { cesta: string }) {
