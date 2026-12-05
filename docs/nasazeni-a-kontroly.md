@@ -11,6 +11,23 @@
 
 Vercelová aplikace pro GitHub má přístup jen k tomuto repozitáři.
 
+## Nová verze u otevřených stránek
+
+Kdo web otevře nebo načte znovu (F5), dostane vždy právě nasazenou verzi: stránky mají od Vercelu hlavičku
+Cache-Control s hodnotou max-age=0 a must-revalidate, takže si je prohlížeč neukládá, a Vercel po každém nasazení
+posílá novou verzi. Skripty a styly mají v názvu otisk obsahu, takže se nikdy nepletou.
+
+Stránka, kterou má návštěvník otevřenou už z doby před nasazením, se obnoví sama (`HlidacVerze.tsx` v `layout.tsx`):
+
+- Při sestavení se do každé stránky i do `/verze.json` zapíše verze nasazení (`VERZE_WEBU` v `src/lib/site.ts`,
+  na Vercelu ID nasazení, jinak otisk commitu).
+- Otevřená stránka se na `/verze.json` ptá každou minutu, ale jen když je záložka vidět, a hned po návratu do záložky.
+- Když běží jiná verze, stránka se obnoví a vrátí návštěvníka na stejné místo. Rozepsaný formulář se ztratí
+  (tak to obchod v prosinci 2026 chtěl).
+- Pojistka: na stejnou novou verzi se stránka obnoví jen jednou, takže se nikdy neobnovuje dokola. Bez úložiště
+  prohlížeče (`sessionStorage`) se neobnovuje vůbec.
+- Na vlastním počítači verze není (`VERZE_WEBU` je prázdná) a hlídač nic nedělá.
+
 ## Proměnné prostředí
 
 | Proměnná | Povinná | Význam |

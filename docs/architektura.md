@@ -12,7 +12,7 @@ je v plánu (proměnné jsou připravené v `.env.example`, kód je zatím nepou
 | --- | --- |
 | `src/app/layout.tsx` | Kostra každé stránky: hlavička, `<main id="obsah">`, patička, výchozí metadata, strukturovaná data Organization a SoftwareApplication |
 | `src/app/[[...slug]]/page.tsx` | Jediná trasa pro všechny stránky: mapa `COMPONENTS` (adresa → komponenta), metadata z `PAGES`, strukturovaná data FAQPage z `faq.json`. Neznámá adresa vrátí 404 (`dynamicParams = false`) |
-| `src/lib/site.ts` | Adresa webu `SITE_URL`, přepínač indexování `INDEXABLE`, seznam stránek `PAGES` (adresa, titulek, popis, `noindex`) |
+| `src/lib/site.ts` | Adresa webu `SITE_URL`, přepínač indexování `INDEXABLE`, verze nasazení `VERZE_WEBU`, seznam stránek `PAGES` (adresa, titulek, popis, `noindex`) |
 | `src/components/pages/` | Obsah stránek, jedna komponenta na stránku |
 | `src/components/SiteHeader.tsx`, `SiteFooter.tsx` | Hlavička s menu a patička, viz [hlavička a menu](#hlavička-a-menu) |
 | `src/components/FaqSekce.tsx` | Časté otázky vykreslené přímo z `faq.json` (stránky kalkulaček) |
@@ -30,6 +30,7 @@ je v plánu (proměnné jsou připravené v `.env.example`, kód je zatím nepou
 | `src/lib/posta.ts`, `emailOdhad.ts`, `formular.ts` | Odesílání e-mailů přes Microsoft 365, texty e-mailů, společné kontroly formulářů |
 | `src/app/api/business-case/`, `src/app/api/shrnuti/` | Formuláře kalkulaček, viz [formulare-a-emaily.md](formulare-a-emaily.md) |
 | `src/app/robots.ts`, `sitemap.ts`, `llms.txt/route.ts` | robots.txt, mapa webu, přehled pro AI asistenty |
+| `src/components/HlidacVerze.tsx`, `src/app/verze.json/route.ts` | Otevřená stránka se po nasazení nové verze sama obnoví, viz [nasazení a kontroly](nasazeni-a-kontroly.md#nová-verze-u-otevřených-stránek) |
 | `src/app/not-found.tsx` | Stránka 404 s odkazy na hlavní stránky |
 | `src/app/icon.svg` | Ikona webu v záložce prohlížeče |
 | `src/app/globals.css` | Globální styly a pravidla rozvržení podle výšky okna, viz [vzhled-a-rozvrzeni.md](vzhled-a-rozvrzeni.md) |
