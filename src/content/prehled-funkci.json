@@ -368,7 +368,7 @@
                 { "n": "Odměny a variabilní složka mzdy", "p": "Variabilní složka mzdy, schvalování odměn a jejich export do mezd." },
                 { "n": "Agenturní pracovníci", "p": "Odpracovaný čas a mzdové podklady za agenturní pracovníky." },
                 { "n": "Měsíční souhrny", "p": "Měsíční souhrnné výstupy pro kontrolu provozu a mezd." },
-                { "n": "Předání do mezd", "p": "Přes API, soubory, FTP nebo rozhraní mzdového systému, například do SAP." }
+                { "n": "Předání do mezd", "p": "Přes API, soubory, FTP nebo rozhraní mzdového systému, například do SAP nebo OKbase." }
               ]
             }
           ]
@@ -416,7 +416,7 @@
                 { "n": "Skladové systémy", "p": "Pracovní položky a údaje o činnosti pracovníků pro analýzu objemu práce, výpočet obsazení, sledování provozu a reporty produktivity." },
                 { "n": "Docházkové a přístupové systémy", "p": "Příchody, odchody a stavy zaměstnanců online, třeba ze systému Astea." },
                 { "n": "Nepřítomnosti", "p": "Výměna nepřítomností s napojenými systémy." },
-                { "n": "Mzdové systémy", "p": "Odpracovaný čas, příplatky a odměny po uzavření měsíce, například do SAP." },
+                { "n": "Mzdové systémy", "p": "Odpracovaný čas, příplatky a odměny po uzavření měsíce, například do SAP nebo OKbase." },
                 { "n": "Datový sklad a BI", "p": "Výsledky reportů pro nástroje, které už používáte." },
                 { "n": "Office 365", "p": "Synchronizace plánu směn s Office 365." },
                 { "n": "Microsoft Entra ID", "p": "Přihlášení přes Microsoft Entra ID (dříve Azure AD)." }
