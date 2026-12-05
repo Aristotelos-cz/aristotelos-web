@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation'
 import type { ComponentType } from 'react'
 import JsonLd from '@/components/JsonLd'
 import { INDEXABLE, PAGES, SITE_URL } from '@/lib/site'
-import PrepinacVerzi, { STRANKY_VERZI } from '@/components/PrepinacVerzi'
 import faq from '@/content/faq.json'
 import MainPage from '@/components/pages/Main'
 import MainVariantaPage from '@/components/pages/MainVarianta'
@@ -79,8 +78,6 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <Component />
-      {/* Na zkušební adrese přepínač mezi dnešní a animovanou verzí webu (docs/varianta-uvodu.md) */}
-      {!INDEXABLE && STRANKY_VERZI.some((s) => s.verze.includes(path)) && <PrepinacVerzi cesta={path} />}
       {faqItems.length > 0 && (
         <JsonLd
           data={{
