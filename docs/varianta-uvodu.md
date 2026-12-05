@@ -96,17 +96,28 @@ aspoň 900 px, tři čísla v úvodu od 800 px. Pod 760 px výšky se schovají 
 karet a popis v rámečku se zkrátí na jeden řádek. Na šířce 1001–1199 px se schová počítadlo kombinací. Ve schématu záloh se
 pod 760 px výšky schová poznámka o instalaci u zákazníka.
 
-Telefon (do 700 px): čáry ze schémat by byly příliš drobné, proto jsou rámečky pod sebou a mezi nimi svislé toky
-(pohyblivé čárkované čáry, třídy `zv-stred`, `zl-m`, `iz-svisle`, animace `tok-dolu` a `tok-nahoru`). V úvodu jsou vstupy
-a výstupy ve dvou sloupcích, nad AristoTelem a pod ním teče tok a postupně se rozsvěcí jeden vstup a jeden výstup
-(`zv-aktivni`). Ve schématu záloh teče tok podle kroku (ukládání modře, zálohy oranžově se zámky, obnova zeleně nahoru,
-při výpadku červený křížek) a rámečky záloh mají jen „Lokalita 2“ a „Lokalita 3“.
-
 Strom napojení na počítači: spodní řádek s průběhem importu a způsobem napojení je vidět vždy. Pod 800 px výšky zmizí
 terminály v kartách, pod 680 px i větve stromu a kroužek importů. Na šířce 1001–1365 px zmizí kroužek importů, pod
-1200 px jsou karty ve dvou řadách bez stromu a terminálů. Na tabletu jsou karty ve čtyřech sloupcích, na telefonu
-ve dvou bez terminálů a bez bočních rámečků. Na telefonu místo nich teče tok mezi API a kartami (u vstupu nahoru,
-u výstupu dolů) a pod kartami je jeden terminál s průběhem právě napojovaného systému (`iz-terminal-m`).
+1200 px jsou karty ve dvou řadách bez stromu a terminálů. Na tabletu jsou karty ve čtyřech sloupcích.
+
+### Telefon (do 700 px)
+
+Na telefonu mají všechny tři ukázky vlastní, větší podobu, aby byl pohyb vidět a příběh se vešel pod tlačítko. Návrh je
+na plátně s návrhy, stránka Telefon. Bloky jen pro telefon se na počítači nezobrazují, takže počítač zůstává beze
+změny. Texty, které se liší, mají dvě verze vedle sebe: `jen-pc` (od 701 px) a `jen-mobil` (do 700 px).
+
+- **Úvod** (`ZivyUvod`): místo panelu se sítí je pod tlačítkem „dopravník“ (`zv-dop`). Barevné štítky vstupů jedou zleva
+  do kruhu AristoTelos (otáčející se prstence a vlna), zprava odjíždějí oranžové výstupy (Plán směn, Potřeba pracovníků,
+  Směny v mobilu, Podklady pro mzdy, Reporty a KPI). Pod ním běží počítadlo kombinací a pruh „Plán směn“ do 100 %.
+  Úvodní odstavec je kratší a končí „vybere nejlepší plán“.
+- **Napojení** (`IntegraceZivyUvod`): pod uzlem API je jedna velká karta právě napojovaného systému v jeho barvě
+  (`iz-m`) s terminálem, mezi API a kartou jedou balíčky dat (u vstupu nahoru, u výstupu dolů). Pod kartou je krokovač
+  se sedmi kolečky, „x z 7 importů hotovo“ a pět dílků průběhu. Karty systémů, spodní řádek a kroužek importů jsou
+  schované. Úvodní odstavec je kratší a druhé tlačítko je odkaz „Z praxe →“.
+- **Zálohy** (`ZalohyDat`): kroky jsou v jedné řadě (číslo nad názvem). Rámečky jsou pod sebou, mezi nimi tlusté
+  tečkované toky (`zl-m`) podle kroku: ukládání modře, zálohy oranžově do obou lokalit se zámky, obnova zeleně zpět,
+  při výpadku červený křížek. Rámečky záloh mají jen „Lokalita 2“ a „Lokalita 3“. Místo dlouhého odstavce a seznamu
+  faktů je jedna věta, schované jsou i poznámka, stavy a pás dnů.
 
 ## Když se varianta schválí
 
