@@ -136,7 +136,7 @@ export default function ZalohyDat({ cislo }: { cislo?: string }) {
                 <path d="M16 12.5v-1.6a2 2 0 0 1 4 0v1.6" fill="none" stroke="#006E99" strokeWidth="1.3" />
               </svg>
               <strong>Zabezpečený cloud</strong>
-              <span>datové centrum ČRa, Tier III</span>
+              <span>datové centrum Tier III</span>
               <b className="zl-stav">{hlavni === 'vypadek' ? '✕ výpadek' : hlavni === 'obnova' ? '↻ obnova ze zálohy' : '● v provozu'}</b>
               {/* Pruh je tu vždy (jen neviditelný), aby rámeček neměnil výšku; vnitřek se připojí s obnovou a animace začne znovu */}
               <span className={'zl-prubeh' + (hlavni === 'obnova' ? '' : ' zl-skryty')}>{hlavni === 'obnova' && <span></span>}</span>
