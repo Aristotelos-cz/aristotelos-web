@@ -3,10 +3,11 @@ import { notFound } from 'next/navigation'
 import type { ComponentType } from 'react'
 import JsonLd from '@/components/JsonLd'
 import { INDEXABLE, PAGES, SITE_URL } from '@/lib/site'
-import PrepinacVerzi, { VERZE_UVODU } from '@/components/PrepinacVerzi'
+import PrepinacVerzi, { STRANKY_VERZI } from '@/components/PrepinacVerzi'
 import faq from '@/content/faq.json'
 import MainPage from '@/components/pages/Main'
 import MainVariantaPage from '@/components/pages/MainVarianta'
+import IntegraceApiVariantaPage from '@/components/pages/IntegraceApiVarianta'
 import FunkcePage from '@/components/pages/Funkce'
 import PrehledFunkciPage from '@/components/pages/PrehledFunkci'
 import MobilniAplikacePage from '@/components/pages/MobilniAplikace'
@@ -44,6 +45,7 @@ const COMPONENTS: Record<string, ComponentType> = {
   '/kalkulacka-uspor/retail': KalkulackaRetailPage,
   '/ochrana-osobnich-udaju': OchranaUdajuPage,
   '/varianta-uvodu': MainVariantaPage,
+  '/varianta-integrace': IntegraceApiVariantaPage,
 }
 
 type Props = { params: Promise<{ slug?: string[] }> }
@@ -77,8 +79,8 @@ export default async function Page({ params }: Props) {
   return (
     <>
       <Component />
-      {/* Na zkušební adrese přepínač mezi dnešním úvodem a variantou (docs/varianta-uvodu.md) */}
-      {!INDEXABLE && VERZE_UVODU.some((v) => v.cesta === path) && <PrepinacVerzi cesta={path} />}
+      {/* Na zkušební adrese přepínač mezi dnešní a animovanou verzí webu (docs/varianta-uvodu.md) */}
+      {!INDEXABLE && STRANKY_VERZI.some((s) => s.verze.includes(path)) && <PrepinacVerzi cesta={path} />}
       {faqItems.length > 0 && (
         <JsonLd
           data={{
