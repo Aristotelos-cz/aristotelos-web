@@ -97,7 +97,8 @@ nápovědy u polí (`kalk-napoveda`), pod 700 px i posuvníky (`kalk-posuvnik`).
 - Menu: nabídky mají `aria-expanded`, zavřou se klávesou Escape, aktuální stránka má `aria-current`.
 - Obrázky mají popis v `alt`, ozdobné prvky `aria-hidden`. Časté otázky jsou `<details>`, ovládají se i klávesnicí.
 - Pohyb: kdo má v systému zapnuté omezení pohybu (`prefers-reduced-motion`), tomu se animace samy nespustí.
-  Animované části mají tlačítko pro zastavení, popis v [animované verzi webu](varianta-uvodu.md#pohyb-a-přístupnost).
+  Schéma záloh a strom napojení mají tlačítko pro zastavení, animovaný úvod ne. Popis
+  v [animované verzi webu](varianta-uvodu.md#pohyb-a-přístupnost).
 - Jazyk stránky je čeština (`lang="cs"`).
 
 ## Přehled funkcí

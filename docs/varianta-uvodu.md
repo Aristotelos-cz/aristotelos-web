@@ -9,7 +9,7 @@ a nejsou v menu, v mapě webu ani v `llms.txt`. Návrh vznikl na plátně [Web A
 
 ## Co na stránce je
 
-1. Úvod: nadpis, text, tlačítka „Domluvit ukázku“ a „Pozastavit ukázku“, tři čísla (20 000+ pracovníků, 2–3 h místo 2–3 dnů,
+1. Úvod: nadpis, text, tlačítko „Domluvit ukázku“, tři čísla (20 000+ pracovníků, 2–3 h místo 2–3 dnů,
    100 % zákoník práce) a nahoře běžící lišta s integracemi. Vpravo síť s rámečky, nad ní počítadlo prověřených kombinací:
 
    | Vstupy (vlevo) | Výstupy (vpravo) |
@@ -78,9 +78,11 @@ a v záznamu jsou smyšlená (Jana N., Petr K., Lucie M., Tomáš H., Eva S., On
 
 ## Pohyb a přístupnost
 
-- Tlačítko „Pozastavit ukázku“ zastaví animace úvodu a řídicího panelu (třída `zv-pauza`). Schéma záloh má vlastní
-  tlačítko „Pozastavit“ (třída `zl-pauza`), kliknutí na krok schéma zastaví na tomto kroku.
-- Kdo má v systému zapnuté omezení pohybu, tomu se ukázka sama nespustí; může ji spustit tlačítkem.
+- Úvod a řídicí panel nemají tlačítko pro zastavení, obchod ho v prosinci 2026 nechtěl. Kdo má v systému zapnuté
+  omezení pohybu, tomu se nespustí vůbec (třída `zv-pauza`) a vidí klidný obrázek. Pozor: přístupnostní pravidlo
+  WCAG 2.2.2 chce u pohybu delšího než 5 sekund možnost ho zastavit, bez tlačítka ho úvod nesplňuje.
+- Schéma záloh má vlastní tlačítko „Pozastavit“ (třída `zl-pauza`), kliknutí na krok schéma zastaví na tomto kroku.
+  Kdo má omezení pohybu, tomu se samo nespustí a může ho spustit tlačítkem.
 - Síť a předpověď mají textový popis pro čtečky obrazovky, pohyblivé záznamy čtečky nehlásí.
 - Schéma záloh čtečky nečtou, fakta jsou v textu vedle něj a popis kroku pod schématem.
 - Strom napojení má vlastní tlačítko „Pozastavit“ (třída `iz-pauza`). Karty systémů jsou seznam, který čtečky přečtou;
