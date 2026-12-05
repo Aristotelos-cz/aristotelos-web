@@ -4,9 +4,10 @@
 // Integrace a API, podle videa s „týmem“ AI agentů). Uprostřed AristoTelos API, pod ním sedm napojených systémů.
 // Napojení se spouštějí postupně: aktivní větev a karta svítí, do terminálu přibývají řádky a dole běží průběh
 // importu a způsob napojení. Systémy, oblasti API, způsoby napojení a přihlášení jsou ze stránky, čísla
-// v terminálech jsou ilustrační a panel to říká. Pohyb jde zastavit a při „omezit pohyb“ v systému se sám nespustí.
+// v terminálech jsou ilustrační a panel to říká. Tlačítko pro zastavení obchod nechtěl (prosinec 2026);
+// při „omezit pohyb“ v systému se strom sám nespustí.
 // Rozvržení a co se na nízkých a úzkých oknech schová: docs/varianta-uvodu.md (Rozvržení)
-import { useEffect, useReducer, useState, useSyncExternalStore } from 'react'
+import { useEffect, useReducer, useSyncExternalStore } from 'react'
 
 const MONO = "'IBM Plex Mono', Menlo, monospace"
 const KROK_MS = 800
@@ -79,9 +80,8 @@ const omezeniPohybu = (zmena: () => void) => {
 export default function IntegraceZivyUvod() {
   const [t, dalsi] = useReducer((x: number) => x + 1, 2)
   const omezit = useSyncExternalStore(omezeniPohybu, () => window.matchMedia('(prefers-reduced-motion: reduce)').matches, () => false)
-  const [volba, setVolba] = useState<boolean | null>(null)
-  const pauza = volba ?? omezit
-  const tridaPohybu = pauza ? ' iz-pauza' : volba === false ? ' iz-bezi' : ''
+  const pauza = omezit
+  const tridaPohybu = pauza ? ' iz-pauza' : ''
 
   useEffect(() => {
     if (pauza) return
@@ -139,9 +139,6 @@ export default function IntegraceZivyUvod() {
             <span><span style={{ color: '#C2410C' }}>01</span> · Síť napojení</span>
             <span className="iz-panel-akce">
               <span className="iz-ilustr">Ukázka · ilustrační data</span>
-              <button type="button" onClick={() => setVolba(!pauza)} aria-pressed={pauza} className="iz-pauza-tlacitko">
-                {pauza ? '▶ Spustit' : '❚❚ Pozastavit'}
-              </button>
             </span>
           </div>
           <div className="iz-telo">

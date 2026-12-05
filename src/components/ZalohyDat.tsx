@@ -4,9 +4,9 @@
 // Schéma po čtyřech krocích podle videa o rozkládání zátěže: uložení v cloudu → šifrované zálohy do dvou dalších
 // lokalit → výpadek hlavní lokality → obnova ze zálohy. Fakta jsou v docs/obsah-a-texty.md (Tvrzení na webu):
 // tři lokality v Česku, zálohy šifrované a nejméně jednou denně, obnovu pravidelně zkoušíme. Platí pro provoz jako služba.
-// Schéma neslibuje automatické přepnutí provozu, jen obnovu ze zálohy. Pohyb jde zastavit a při nastavení
-// „omezit pohyb“ v systému se sám nespustí.
-import { useEffect, useReducer, useState, useSyncExternalStore } from 'react'
+// Schéma neslibuje automatické přepnutí provozu, jen obnovu ze zálohy. Tlačítko pro zastavení obchod nechtěl
+// (prosinec 2026); při nastavení „omezit pohyb“ v systému se schéma samo nespustí a kroky jdou proklikat.
+import { useEffect, useReducer, useSyncExternalStore } from 'react'
 
 const MONO = "'IBM Plex Mono', Menlo, monospace"
 const DELKA_KROKU = 5 // sekund
@@ -46,8 +46,7 @@ export default function ZalohyDat({ cislo }: { cislo?: string }) {
   // Začíná krokem Zálohy, ten vystihuje celou část i bez pohybu
   const [t, dalsi] = useReducer(posun, DELKA_KROKU)
   const omezit = useSyncExternalStore(omezeniPohybu, () => window.matchMedia('(prefers-reduced-motion: reduce)').matches, () => false)
-  const [volba, setVolba] = useState<boolean | null>(null)
-  const pauza = volba ?? omezit
+  const pauza = omezit
 
   useEffect(() => {
     if (pauza) return
@@ -62,7 +61,7 @@ export default function ZalohyDat({ cislo }: { cislo?: string }) {
   const stavZalohy = (lokalita: number) =>
     prijima ? ['↓ přijímá zálohu', 'ceka'] : krok === 3 && s < 3 && lokalita === 2 ? ['↑ obnova odtud', 'obnova'] : krok >= 2 ? ['✓ v bezpečí', 'ok'] : ['✓ záloha uložena', 'ok']
   const lokality = hlavni === 'ok' ? 3 : 2
-  const tridaPohybu = pauza ? ' zl-pauza' : volba === false ? ' zl-bezi' : ''
+  const tridaPohybu = pauza ? ' zl-pauza' : ''
 
   return (
     <section aria-labelledby="zl-nadpis" className={'zl' + tridaPohybu} style={{ padding: '104px 0', background: '#FFFFFF', borderBottom: '1px solid #E3E8ED' }}>
@@ -95,14 +94,11 @@ export default function ZalohyDat({ cislo }: { cislo?: string }) {
         <div className="zl-panel">
           <div className="zl-panel-hlava">
             <span>{cislo && <><span style={{ color: '#C2410C' }}>{cislo}</span> · </>}Zálohy a obnova dat</span>
-            <button type="button" onClick={() => setVolba(!pauza)} aria-pressed={pauza} className="zl-tlacitko">
-              {pauza ? '▶ Spustit' : '❚❚ Pozastavit'}
-            </button>
           </div>
 
           <div className="zl-kroky" role="group" aria-label="Kroky schématu">
             {KROKY.map((k, i) => (
-              <button key={k.nazev} type="button" aria-pressed={krok === i} className={krok === i ? 'zl-krok zl-krok-ted' : 'zl-krok'} onClick={() => { dalsi({ typ: 'krok', krok: i }); setVolba(true) }}>
+              <button key={k.nazev} type="button" aria-pressed={krok === i} className={krok === i ? 'zl-krok zl-krok-ted' : 'zl-krok'} onClick={() => dalsi({ typ: 'krok', krok: i })}>
                 <span>{i + 1}</span>{k.nazev}
               </button>
             ))}
