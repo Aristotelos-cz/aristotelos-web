@@ -22,6 +22,8 @@ Jak to funguje v `src/app/globals.css`:
   pod tlačítkem „Menu“.
 - Mezery a velikost nadpisů v úvodech řídí třídy `hero-*` (úvodní stránka a podstránky) a `kalk-*` (kalkulačky),
   nadpisy částí používají `clamp(…, min(…vw, …vh), …)`.
+- Animované úvody zkušebních variant (`zv-*`, `iz-*`) schovávají na nízkých a užších oknech doplňkové části,
+  popis je v [variantě úvodní stránky](varianta-uvodu.md#rozvržení).
 
 Výjimka je Přehled funkcí: úvod je nízký, aby byly záložky fází vidět hned po otevření, a katalog je delší než obrazovka,
 protože funkce se nezbalují. Ostatní části té stránky (role, výzva k ukázce) pravidlo dodržují.

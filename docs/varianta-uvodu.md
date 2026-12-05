@@ -1,8 +1,9 @@
 # Varianta úvodní stránky
 
-Na adrese `/varianta-uvodu` je zkušební podoba úvodní stránky s živým řídicím panelem. Současná úvodní stránka `/`
-zůstává beze změny, aby šly obě verze porovnat. Varianta je skrytá: má značku noindex a není v menu, v mapě webu
-ani v `llms.txt`. Návrh vznikl na plátně [Web AT – živý řídicí panel](https://claude.ai/artifact/3aYTEX8hepjPFG7HykE3YG)
+Zkušební web má dvě verze k porovnání: dnešní (1) a animovanou (2). Animovaná verze má dvě stránky:
+`/varianta-uvodu` (úvodní stránka s živým řídicím panelem) a `/varianta-integrace` (Integrace a API se stromem
+napojení). Dnešní stránky `/` a `/integrace-a-api` zůstávají beze změny. Varianty jsou skryté: mají značku noindex
+a nejsou v menu, v mapě webu ani v `llms.txt`. Návrh vznikl na plátně [Web AT – živý řídicí panel](https://claude.ai/artifact/3aYTEX8hepjPFG7HykE3YG)
 (varianta A2) podle videí s „řídicími panely“ AI agentů. Plátno teď ukazuje vedle sebe obě verze k porovnání,
 „1 · Dnešní web“ (snímek dnešní stránky) a „2 · Živý úvod a zálohy (A2)“; starší návrhy A, B a C jsou níž v archivu.
 
@@ -29,11 +30,27 @@ ani v `llms.txt`. Návrh vznikl na plátně [Web AT – živý řídicí panel](
    zálohy. Stejná část je i na stránce Bezpečnost (bez čísla karty). Fakta jsou v [obsahu a textech](obsah-a-texty.md#tvrzení-na-webu).
 4. Dál beze změny všechny ostatní části úvodní stránky (od loga zákazníků po formulář pro ukázku).
 
+## Varianta stránky Integrace a API
+
+Na `/varianta-integrace` je místo dnešního úvodu „strom napojení“ (`IntegraceZivyUvod`, varianta A z plátna, stránka
+Integrace a API, podle videa s týmem AI agentů). Nadpis, text a tlačítka jsou stejné jako na dnešní stránce. Pod nimi:
+
+- kroužek „x z 7 importů hotovo“ a panel „Síť napojení“: vlevo systém, který se právě napojuje, uprostřed AristoTelos API,
+  vpravo oblast API a způsob napojení,
+- větve stromu k sedmi kartám: personální systém, jednotné přihlášení (Microsoft, Google, Active Directory, LDAP; SAML
+  nebo OpenID Connect), telefonní platforma, pokladny a sklady, docházka, mzdy, datový sklad a BI; v kartě terminál
+  s průběhem importu,
+- dole průběh importu (načtení, kontrola dat, zápis, log, hotovo) a zvýrazněný způsob napojení.
+
+Systémy, oblasti API, způsoby napojení a přihlášení jsou ze stránky Integrace a API, čísla v terminálech jsou ilustrační
+(„Ukázka · ilustrační data“). Pod úvodem jsou beze změny ostatní části stránky (`IntegraceApi` s `bezUvodu`).
+
 ## Přepínač verzí pro kolegy
 
-Na zkušební adrese (když `INDEXABLE` je false, tedy na `*.vercel.app` a v náhledových nasazeních) plave na `/`
-i na `/varianta-uvodu` dole uprostřed lišta „Verze: 1 Dnešní web | 2 Živý úvod a zálohy“ (`PrepinacVerzi.tsx`).
-Kolegům stačí poslat jeden odkaz a přepínají jedním kliknutím. Na aristotelos.com se lišta nikdy neukáže,
+Na zkušební adrese (když `INDEXABLE` je false, tedy na `*.vercel.app` a v náhledových nasazeních) plave na čtyřech
+stránkách (`/`, `/varianta-uvodu`, `/integrace-a-api`, `/varianta-integrace`) dole uprostřed lišta s volbou verze
+(1 Dnešní web, 2 Animovaná) a stránky (Úvod, Integrace a API), `PrepinacVerzi.tsx`. Dvojice stránek jsou
+v `STRANKY_VERZI`. Kolegům stačí poslat jeden odkaz. Na aristotelos.com se lišta nikdy neukáže,
 na ostatních stránkách také ne. Je pevně umístěná, takže nemění výšku částí. Lokálně ji uvidíte,
 když web sestavíte a spustíte s proměnnou prostředí `SITE_INDEXING` nastavenou na off.
 
@@ -46,10 +63,13 @@ a v záznamu jsou smyšlená (Jana N., Petr K., Lucie M., Tomáš H., Eva S., On
 | --- | --- |
 | `src/components/ZivyUvod.tsx` | Úvod se sítí a řídicí panel, animace a jejich stav |
 | `src/components/ZalohyDat.tsx` | Zabezpečený cloud a zálohy, schéma po krocích; použitý i na stránce Bezpečnost |
-| `src/components/PrepinacVerzi.tsx` | Lišta „Verze 1 / 2“ na zkušební adrese, vkládá ji `src/app/[[...slug]]/page.tsx` |
+| `src/components/PrepinacVerzi.tsx` | Lišta s verzí a stránkou na zkušební adrese, vkládá ji `src/app/[[...slug]]/page.tsx` |
+| `src/components/IntegraceZivyUvod.tsx` | Úvod Integrace a API se stromem napojení, animace a jejich stav |
+| `src/components/pages/IntegraceApiVarianta.tsx` | Stránka: `IntegraceZivyUvod` a pod ním stránka Integrace a API bez vlastního úvodu |
+| `src/components/pages/IntegraceApi.tsx` | Stránka Integrace a API; s `bezUvodu` vynechá svůj úvod |
 | `src/components/pages/MainVarianta.tsx` | Stránka: `ZivyUvod`, `ZalohyDat` a pod nimi úvodní stránka bez vlastního úvodu |
 | `src/components/pages/Main.tsx` | Úvodní stránka; s `bezUvodu` vynechá svůj úvod |
-| `src/app/globals.css` | Třídy `zv-*` (úvod a řídicí panel), `zl-*` (zálohy) a `pv*` (přepínač verzí) |
+| `src/app/globals.css` | Třídy `zv-*` (úvod a řídicí panel), `zl-*` (zálohy), `iz-*` (strom napojení) a `pv*` (přepínač verzí) |
 
 ## Pohyb a přístupnost
 
@@ -58,6 +78,8 @@ a v záznamu jsou smyšlená (Jana N., Petr K., Lucie M., Tomáš H., Eva S., On
 - Kdo má v systému zapnuté omezení pohybu, tomu se ukázka sama nespustí; může ji spustit tlačítkem.
 - Síť a předpověď mají textový popis pro čtečky obrazovky, pohyblivé záznamy čtečky nehlásí.
 - Schéma záloh čtečky nečtou, fakta jsou v textu vedle něj a popis kroku pod schématem.
+- Strom napojení má vlastní tlačítko „Pozastavit“ (třída `iz-pauza`). Karty systémů jsou seznam, který čtečky přečtou;
+  terminály, větve a průběh importu jsou jen obrázek a čtečky je nečtou.
 
 ## Rozvržení
 
@@ -67,11 +89,16 @@ karet a popis v rámečku se zkrátí na jeden řádek. Na šířce 1001–1199 
 vstupy, AristoTelos a výstupy pod sebou. Ve schématu záloh se pod 760 px výšky schová poznámka o instalaci u zákazníka,
 na telefonu jsou rámečky pod sebou bez spojnic.
 
+Strom napojení na počítači: pod 860 px výšky zmizí spodní řádek (průběh importu, způsob napojení), pod 680 px terminály
+v kartách. Na šířce 1001–1365 px zmizí kroužek importů, pod 1200 px jsou karty ve dvou řadách bez stromu a terminálů.
+Na tabletu jsou karty ve čtyřech sloupcích, na telefonu ve dvou bez terminálů a bez bočních rámečků.
+
 ## Když se varianta schválí
 
 1. V `src/components/pages/Main.tsx` nahradit úvod komponentou `ZivyUvod` (nebo na adresu `/` dát `MainVarianta`).
    Část `ZalohyDat` na stránce Bezpečnost zůstává, na úvodní stránku ji přidat podle toho, zda ji tam chcete.
-2. Zrušit adresu `/varianta-uvodu` v `PAGES` (`src/lib/site.ts`) a v `COMPONENTS` (`src/app/[[...slug]]/page.tsx`),
-   smazat `MainVarianta.tsx`, přepínač verzí (`PrepinacVerzi.tsx`, jeho řádek v `page.tsx` a třídy `pv*`)
-   a tuto stránku dokumentace a upravit odkazy na ni.
+   V `src/components/pages/IntegraceApi.tsx` nahradit úvod komponentou `IntegraceZivyUvod` a třídy `flow*` smazat.
+2. Zrušit adresy `/varianta-uvodu` a `/varianta-integrace` v `PAGES` (`src/lib/site.ts`) a v `COMPONENTS`
+   (`src/app/[[...slug]]/page.tsx`), smazat `MainVarianta.tsx`, `IntegraceApiVarianta.tsx`, přepínač verzí
+   (`PrepinacVerzi.tsx`, jeho řádek v `page.tsx` a třídy `pv*`) a tuto stránku dokumentace a upravit odkazy na ni.
 3. Kontroly z [nasazení a kontrol](nasazeni-a-kontroly.md#kontroly-před-nahráním).
