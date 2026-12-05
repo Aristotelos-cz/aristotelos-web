@@ -1,9 +1,11 @@
 // Vygenerováno z návrhu na plátně (IntegraceApi.dc.html). Úpravy obsahu dělejte zde nebo později v Sanity.
+// S bezUvodu vynechá svůj úvod: varianta stránky /varianta-integrace má místo něj IntegraceZivyUvod.
 import Link from 'next/link'
 
-export default function IntegraceApiPage() {
+export default function IntegraceApiPage({ bezUvodu = false }: { bezUvodu?: boolean }) {
   return (
     <>
+{!bezUvodu && (
 <section style={{ backgroundColor: "#F5F8FA", backgroundImage: "linear-gradient(#E3EAF0 1px, transparent 1px), linear-gradient(90deg, #E3EAF0 1px, transparent 1px)", backgroundSize: "32px 32px", borderBottom: "1px solid #E3E8ED" }}>
 <div className="hero-wrap" style={{ maxWidth: "1200px", margin: "0 auto", display: "flex", flexDirection: "column", gap: "clamp(24px, 4vh, 40px)" }}>
 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(460px, 100%), 1fr))", gap: "20px 56px", alignItems: "end" }}>
@@ -92,6 +94,7 @@ export default function IntegraceApiPage() {
 </div>
 </section>
 
+)}
 <section style={{ padding: "104px 0", background: "#FFFFFF" }}>
 <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px", display: "flex", flexDirection: "column", gap: "clamp(20px, 4.2vh, 48px)" }}>
 <div style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "760px" }}>
