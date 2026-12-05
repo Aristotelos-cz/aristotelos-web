@@ -553,7 +553,7 @@ main > section.pf-sekce > * { zoom: 1 !important; }
 .zl-zaloha.zl-obnova { border-color: #8FD3BD; background: #F1FAF6; }
 .zl-zvyraznit { border-color: #8FD3BD; background: #F1FAF6; box-shadow: 0 0 0 3px rgba(46, 156, 138, 0.14); }
 .zl-hlavni { padding: 10px 12px; border-color: #9CC8DD; box-shadow: 0 14px 28px -18px rgba(0, 110, 153, 0.5); }
-.zl-mrak { width: 36px; height: 24px; margin: 2px 0; }
+.zl-mrak { width: 36px; height: 24px; margin: 2px 0; align-self: center; }
 .zl-hlavni.zl-vypadek { border-color: #F5B5AC; background: #FFF6F5; box-shadow: none; }
 .zl-hlavni.zl-vypadek .zl-mrak { opacity: 0.35; filter: grayscale(1); }
 .zl-hlavni.zl-vypadek .zl-stav { color: #B42318; }
