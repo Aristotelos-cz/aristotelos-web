@@ -134,7 +134,7 @@ summary::-webkit-details-marker { display: none; }
 /* Nadpis kalkulačky a vedle něj přepínač oboru (na užších oknech pod sebou) */
 .kalk-titulek { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
 .kalk-perex { margin: 0; max-width: 62em; font-size: 1.05rem; line-height: 1.5; color: #33424F; }
-/* Tři kalkulačky mají zadání i výsledek na stejném místě a ve stejné velikosti, aby při přepínání nic neposkakovalo:
+/* Obě kalkulačky mají zadání i výsledek na stejném místě a ve stejné velikosti, aby při přepínání nic neposkakovalo:
    na počítači má kalkulačka výšku okna (nejvýš 800 px), nadpis a úvod mají vždy jeden řádek,
    na užších oknech je přepínač nad nadpisem. */
 @media (min-width: 1001px) {
@@ -622,7 +622,7 @@ main > section.pf-sekce > * { zoom: 1 !important; }
 @media print { .pv { display: none; } }
 
 /* Integrace a API, úvod se stromem napojení (src/components/IntegraceZivyUvod.tsx). Úvod používá třídy hero-*
-   podstránek, tady je jen to navíc. Co se na nízkých a úzkých oknech schová: docs/vzhled-a-rozvrzeni.md */
+   podstránek, tady je jen to navíc. Co se na nízkých a úzkých oknech schová: docs/varianta-uvodu.md (Rozvržení) */
 .iz-uvod { background-color: #F5F8FA; background-image: linear-gradient(#E3EAF0 1px, transparent 1px), linear-gradient(90deg, #E3EAF0 1px, transparent 1px); background-size: 32px 32px; border-bottom: 1px solid #E3E8ED; }
 .iz-obal { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(12px, 2.4vh, 24px); }
 .hero-wrap.iz-obal { padding-top: clamp(16px, 3vh, 40px); padding-bottom: clamp(16px, 3.4vh, 40px); }
