@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
+import PrepinacVerzi from '@/components/PrepinacVerzi'
 
 type Polozka = { href: string; label: string }
 type PolozkaNabidky = Polozka & { popis: string }
@@ -117,7 +118,8 @@ function Nabidka({ id, nazev, polozky, on, pathname }: { id: string; nazev: stri
   )
 }
 
-export default function SiteHeader() {
+// zkusebni: zkušební adresa (ne aristotelos.com), v hlavičce je navíc přepínač verzí webu
+export default function SiteHeader({ zkusebni = false }: { zkusebni?: boolean }) {
   const pathname = usePathname() || '/'
   // Na užších obrazovkách je menu schované pod tlačítkem „Menu“
   const [menu, setMenu] = useState(false)
@@ -127,7 +129,7 @@ export default function SiteHeader() {
     setMenu(false)
   }
   return (
-    <header className={'site-header' + (menu ? ' otevreno' : '')} style={{ background: '#FFFFFF', borderBottom: '1px solid #E3E8ED' }}>
+    <header className={'site-header' + (zkusebni ? ' site-header-zkusebni' : '') + (menu ? ' otevreno' : '')} style={{ background: '#FFFFFF', borderBottom: '1px solid #E3E8ED' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '14px 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px 28px' }}>
         <Link href="/" aria-label="AristoTelos – úvodní stránka" style={{ display: 'flex', alignItems: 'center', minHeight: '44px' }}>
           <img src="/brand/aristotelos-logo.svg" alt="AristoTelos" width={146} height={34} style={{ height: '32px', width: 'auto', display: 'block' }} />
@@ -155,6 +157,7 @@ export default function SiteHeader() {
           <Nabidka id="menu-reseni" nazev="Řešení" polozky={RESENI} on={pathname.startsWith('/reseni')} pathname={pathname} />
           {ZA.map((p) => <Odkaz key={p.href} p={p} pathname={pathname} />)}
         </nav>
+        {zkusebni && <PrepinacVerzi />}
         <Link href="/#demo" className="site-cta" onClick={() => setMenu(false)} style={{ display: 'inline-flex', alignItems: 'center', minHeight: '44px', padding: '0 20px', borderRadius: '8px', background: '#0072A3', color: '#FFFFFF', fontWeight: 600, fontSize: '15px', textDecoration: 'none' }}>
           Domluvit ukázku
         </Link>

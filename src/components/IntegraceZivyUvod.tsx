@@ -210,26 +210,25 @@ export default function IntegraceZivyUvod() {
             </ul>
 
             <div className="iz-dole" aria-hidden="true">
-              <div className="iz-box iz-prubeh">
-                <span className="iz-dole-hlava"><span>Průběh importu</span><span style={{ color: a.barva }}>{a.nazev}</span></span>
+              <span className="iz-dole-cast">
+                <span className="iz-dole-nadpis">Průběh importu</span>
                 <span className="iz-kroky">
                   {KROKY.map((k, i) => (
                     <span key={k} className={i === krokTed ? 'iz-krok iz-krok-ted' : 'iz-krok'}>
-                      <span className="iz-krok-cara" style={{ background: i === 0 ? 'transparent' : i <= krokTed ? a.barva : '#E3E8ED' }}></span>
                       <span className="iz-krok-tecka" style={{ background: i < krokTed ? a.barva : '#FFFFFF', borderColor: i <= krokTed ? a.barva : '#C5D0D9' }}></span>
-                      <span>{k}</span>
+                      {k}
                     </span>
                   ))}
                 </span>
-              </div>
-              <div className="iz-box iz-zpusoby">
-                <span className="iz-dole-hlava"><span>Způsob napojení</span></span>
+              </span>
+              <span className="iz-dole-cast">
+                <span className="iz-dole-nadpis">Způsob napojení</span>
                 <span className="iz-cipy">
                   {ZPUSOBY.map((z, i) => (
                     <span key={z} className={i === a.zpusob ? 'iz-cip iz-cip-ted' : 'iz-cip'}>{z}</span>
                   ))}
                 </span>
-              </div>
+              </span>
             </div>
           </div>
         </div>
