@@ -45,6 +45,7 @@ Pojmy z aplikace a jejich anglické názvy pro budoucí anglickou verzi jsou ve 
 | Provoz a zálohy | ČRa Tier III, data ve třech lokalitách v Česku, šifrované zálohy nejméně jednou denně | `Tier`, `lokalit` |
 | Přihlášení | Microsoft (Entra ID), Google, Active Directory a LDAP; SAML, OpenID Connect | `LDAP`, `SAML` |
 | Telefonní platformy | Genesys, Cisco, Daktela, Sprinkl | `Daktel`, `Sprinkl` |
+| Mzdové systémy (příklady) | SAP, OKbase | `SAP`, `OKbase` |
 | Nasazení | typicky 3 až 9 měsíců, ve třech etapách | `9 měsíců` |
 | Mobilní aplikace | iOS a Android; česky, slovensky, anglicky, maďarsky | `maďar` |
 | Pracovní právo | Česko, Slovensko, Německo, Rakousko | `Rakousk` |
