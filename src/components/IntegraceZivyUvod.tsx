@@ -5,7 +5,7 @@
 // Napojení se spouštějí postupně: aktivní větev a karta svítí, do terminálu přibývají řádky a dole běží průběh
 // importu a způsob napojení. Systémy, oblasti API, způsoby napojení a přihlášení jsou ze stránky, čísla
 // v terminálech jsou ilustrační a panel to říká. Pohyb jde zastavit a při „omezit pohyb“ v systému se sám nespustí.
-// Rozvržení a co se na nízkých a úzkých oknech schová: docs/vzhled-a-rozvrzeni.md
+// Rozvržení a co se na nízkých a úzkých oknech schová: docs/varianta-uvodu.md (Rozvržení)
 import { useEffect, useReducer, useState, useSyncExternalStore } from 'react'
 
 const MONO = "'IBM Plex Mono', Menlo, monospace"
