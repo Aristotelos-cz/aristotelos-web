@@ -9,7 +9,8 @@ import './globals.css'
 import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
 import JsonLd from '@/components/JsonLd'
-import { INDEXABLE, SITE_URL } from '@/lib/site'
+import HlidacVerze from '@/components/HlidacVerze'
+import { INDEXABLE, SITE_URL, VERZE_WEBU } from '@/lib/site'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteFooter />
         <JsonLd data={organization} />
         <JsonLd data={software} />
+        <HlidacVerze verze={VERZE_WEBU} />
       </body>
     </html>
   )
