@@ -216,7 +216,7 @@ export default function BankyPojistovnyPage() {
 <p style={{ margin: "0", fontSize: "1.1rem", color: "#C3CED7" }}>Ukážeme plánování na vašem provozu a projdeme otázky vašeho IT a bezpečnosti. Bez závazků.</p>
 </div>
 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px" }}>
-<Link href="/" style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 26px", borderRadius: "8px", background: "#FFFFFF", color: "#0E1A24", fontWeight: "600", fontSize: "16px", textDecoration: "none" }}>Domluvit ukázku</Link>
+<Link href="/#demo" style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 26px", borderRadius: "8px", background: "#FFFFFF", color: "#0E1A24", fontWeight: "600", fontSize: "16px", textDecoration: "none" }}>Domluvit ukázku</Link>
 <Link href="/kalkulacka-uspor/kontaktni-centrum" style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 24px", borderRadius: "8px", border: "1px solid rgba(255, 255, 255, 0.55)", color: "#FFFFFF", fontWeight: "600", fontSize: "16px", textDecoration: "none" }}>Spočítat úsporu</Link>
 </div>
 </div>

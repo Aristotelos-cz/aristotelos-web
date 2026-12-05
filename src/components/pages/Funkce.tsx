@@ -788,7 +788,7 @@ export default function FunkcePage() {
 <span style={{ fontFamily: "'IBM Plex Mono', Menlo, monospace", fontSize: "14px", fontWeight: "600", color: "#006E99" }}>09</span>
 <h2 style={{ margin: "0", fontSize: "clamp(1.6rem, min(2.8vw, 4.6vh), 2.4rem)", lineHeight: "1.12", letterSpacing: "-0.02em", fontWeight: "700" }}>Správa a přihlášení</h2>
 <p style={{ margin: "0", fontSize: "1.1rem", color: "#33424F" }}>AristoTelos zvládne jednu pobočku i skupinu firem s mnoha lokalitami a vlastními pravidly.</p>
-<Link href="/" style={{ alignSelf: "flex-start", fontWeight: "600", fontSize: "16px", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: "44px" }}>Integrace, API a bezpečnost →</Link>
+<Link href="/integrace-a-api" style={{ alignSelf: "flex-start", fontWeight: "600", fontSize: "16px", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: "44px" }}>Integrace, API a bezpečnost →</Link>
 <Link href="/prehled-funkci#sprava" style={{ alignSelf: "flex-start", fontWeight: "600", fontSize: "15.5px", textDecoration: "none", display: "inline-flex", alignItems: "center", minHeight: "32px" }}>Všechny funkce správy →</Link>
 </div>
 <ul style={{ listStyle: "none", margin: "0", padding: "0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: "14px 28px" }}>
@@ -864,7 +864,7 @@ export default function FunkcePage() {
 <h2 style={{ margin: "0", fontSize: "clamp(1.65rem, min(3.2vw, 5vh), 2.7rem)", lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700", textWrap: "balance" }}>Ukážeme vám funkce na datech podobných vašim</h2>
 <p style={{ margin: "0", fontSize: "1.1rem", color: "#C3CED7" }}>Na ukázce projdeme váš způsob plánování a ukážeme, co by se změnilo. Bez závazků.</p>
 </div>
-<Link href="/" style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 26px", borderRadius: "8px", background: "#FFFFFF", color: "#0E1A24", fontWeight: "600", fontSize: "16px", textDecoration: "none" }}>Domluvit ukázku</Link>
+<Link href="/#demo" style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 26px", borderRadius: "8px", background: "#FFFFFF", color: "#0E1A24", fontWeight: "600", fontSize: "16px", textDecoration: "none" }}>Domluvit ukázku</Link>
 </div>
 </section>
     </>

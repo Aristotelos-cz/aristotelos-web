@@ -203,7 +203,7 @@ export default function DistribucniCentraPage() {
 <h2 style={{ margin: "0", fontSize: "clamp(1.65rem, min(3.2vw, 5vh), 2.7rem)", lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700", textWrap: "balance" }}>Ukážeme vám plán pro váš sklad</h2>
 <p style={{ margin: "0", fontSize: "1.1rem", color: "#C3CED7" }}>Projdeme vaše směny, rotace a pravidla a ukážeme, co by se změnilo. Bez závazků.</p>
 </div>
-<Link href="/" style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 26px", borderRadius: "8px", background: "#FFFFFF", color: "#0E1A24", fontWeight: "600", fontSize: "16px", textDecoration: "none" }}>Domluvit ukázku</Link>
+<Link href="/#demo" style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 26px", borderRadius: "8px", background: "#FFFFFF", color: "#0E1A24", fontWeight: "600", fontSize: "16px", textDecoration: "none" }}>Domluvit ukázku</Link>
 </div>
 </section>
     </>

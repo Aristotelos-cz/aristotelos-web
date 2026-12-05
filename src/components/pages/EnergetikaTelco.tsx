@@ -349,7 +349,7 @@ export default function EnergetikaTelcoPage() {
 <p style={{ margin: "0", fontSize: "1.1rem", color: "#C3CED7" }}>Projdeme vaše kanály, směny a napojení a ukážeme, co by se změnilo. Bez závazků.</p>
 </div>
 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px" }}>
-<Link href="/" style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 26px", borderRadius: "8px", background: "#FFFFFF", color: "#0E1A24", fontWeight: "600", fontSize: "16px", textDecoration: "none" }}>Domluvit ukázku</Link>
+<Link href="/#demo" style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 26px", borderRadius: "8px", background: "#FFFFFF", color: "#0E1A24", fontWeight: "600", fontSize: "16px", textDecoration: "none" }}>Domluvit ukázku</Link>
 <Link href="/kalkulacka-uspor/kontaktni-centrum" style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 24px", borderRadius: "8px", border: "1px solid rgba(255, 255, 255, 0.55)", color: "#FFFFFF", fontWeight: "600", fontSize: "16px", textDecoration: "none" }}>Spočítat úsporu</Link>
 </div>
 </div>
