@@ -527,8 +527,7 @@ main > section.pf-sekce > * { zoom: 1 !important; }
 .zl-fakta svg { flex: none; margin-top: 2px; }
 .zl-poznamka { margin: 0; font-size: 14px; color: #4A5866; }
 .zl-panel { min-width: 0; background: #FFFFFF; border: 1px solid #D5DEE6; border-radius: 16px; overflow: hidden; box-shadow: 0 28px 56px -28px rgba(14, 26, 36, 0.28); }
-.zl-panel-hlava { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid #E3E8ED; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5866; }
-.zl-tlacitko { flex: none; min-height: 30px; padding: 0 10px; white-space: nowrap; border: 1px solid #C5D0D9; border-radius: 6px; background: #FFFFFF; color: #0E1A24; font: inherit; cursor: pointer; }
+.zl-panel-hlava { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 47px; padding: 8px 16px; border-bottom: 1px solid #E3E8ED; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5866; }
 .zl-kroky { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 10px 16px 0; }
 .zl-krok { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 0 6px; border: 1px solid #DCE3E9; border-radius: 8px; background: #FBFCFD; color: #33424F; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
 .zl-krok span { font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11px; color: #5B6B78; }
@@ -640,9 +639,8 @@ main > section.pf-sekce > * { zoom: 1 !important; }
 .iz-prsten strong { font-size: 14px; font-weight: 600; }
 .iz-prsten em { display: inline-flex; align-items: center; gap: 5px; font-style: normal; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 11px; color: #B23A0E; }
 .iz-panel { min-width: 0; background: #FFFFFF; border: 1px solid #D5DEE6; border-radius: 16px; overflow: hidden; box-shadow: 0 28px 56px -28px rgba(14, 26, 36, 0.28); }
-.iz-panel-hlava { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 5px 16px; border-bottom: 1px solid #E3E8ED; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5866; }
+.iz-panel-hlava { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 41px; padding: 5px 16px; border-bottom: 1px solid #E3E8ED; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5866; }
 .iz-panel-akce { display: inline-flex; align-items: center; gap: 14px; }
-.iz-pauza-tlacitko { flex: none; min-height: 30px; padding: 0 10px; border: 1px solid #C5D0D9; border-radius: 6px; background: #FFFFFF; color: #0E1A24; font: inherit; white-space: nowrap; cursor: pointer; }
 .iz-telo { display: flex; flex-direction: column; gap: clamp(8px, 1.4vh, 12px); padding: clamp(10px, 1.8vh, 16px) 16px clamp(12px, 2vh, 18px); background: #FBFCFD; }
 .iz-horni { display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1fr); gap: 20px; align-items: center; }
 .iz-box { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 8px 14px; background: #FFFFFF; border: 1px solid #DCE3E9; border-radius: 10px; }
