@@ -435,7 +435,7 @@ main > section.pf-sekce > * { zoom: 1 !important; }
 
 /* Varianta úvodní stránky (/varianta-uvodu, src/components/ZivyUvod.tsx, docs/varianta-uvodu.md):
    živý úvod se sítí vstupy → AristoTelos → výstupy a řídicí panel plánovače. Úvod používá třídy hero-*
-   úvodní stránky, tady je jen to navíc. Pohyb se zastaví třídou zv-pauza (tlačítko „Pozastavit ukázku“). */
+   úvodní stránky, tady je jen to navíc. Pohyb zastaví třída zv-pauza (při nastavení „omezit pohyb“). */
 .zv-uvod { background-color: #F5F8FA; background-image: linear-gradient(#E3EAF0 1px, transparent 1px), linear-gradient(90deg, #E3EAF0 1px, transparent 1px); background-size: 32px 32px; border-bottom: 1px solid #E3E8ED; }
 .zv-paska { overflow: hidden; margin-bottom: auto; border-bottom: 1px solid #E3E8ED; background: rgba(255, 255, 255, 0.75); }
 .zv-jizda { display: flex; width: max-content; padding: 8px 0; font-family: 'IBM Plex Mono', Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5866; white-space: nowrap; animation: zv-jizda 38s linear infinite; }
