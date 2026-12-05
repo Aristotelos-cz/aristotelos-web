@@ -107,6 +107,20 @@ test('odkazy: interní adresy vedou na existující stránky', () => {
   assert.deepEqual(chyby, [], 'odkaz na neexistující stránku')
 })
 
+test('odkazy: Domluvit ukázku vede na formulář, na úvodní stránku jen logo a stránka 404', () => {
+  const chyby = []
+  for (const soubor of soubory('src').filter((f) => f.endsWith('.tsx'))) {
+    const text = cti(soubor)
+    // Tlačítko Domluvit ukázku: #demo (část na stejné stránce) nebo /#demo (formulář na úvodní stránce)
+    for (const [, cil] of text.matchAll(/href=\{?["'`]([^"'`]*)["'`]\}?[^>]*>\s*Domluvit ukázku/g)) {
+      if (!['#demo', '/#demo'].includes(cil)) chyby.push(`${soubor}: Domluvit ukázku → ${cil}`)
+    }
+    // Odkaz na samotnou úvodní stránku byl v minulosti náhradou za chybějící cíl
+    if (/href=\{?["'`]\/["'`]/.test(text) && !/SiteHeader\.tsx$|not-found\.tsx$/.test(soubor)) chyby.push(`${soubor}: odkaz na úvodní stránku`)
+  }
+  assert.deepEqual(chyby, [], 'odkaz vede jinam, než má')
+})
+
 test('dokumentace: odkazy na docs/ z kódu vedou na existující dokumenty', () => {
   const chyby = []
   for (const soubor of [...soubory('src'), ...soubory('scripts'), ...soubory('tests')].filter((f) => /\.(tsx?|mjs|css)$/.test(f))) {
