@@ -25,6 +25,7 @@ const MIMO_KOD = new Set([
   'git push', 'git hash-object', 'git/trees/main', 'Aristotelos-cz/aristotelos-web',
   'github.com/Aristotelos-cz/aristotelos-web/upload/main/<složka>', '/edit/main/<cesta>',
   '/mnt/user-data/uploads/aristotelos-web/<stejná cesta>', 'Connect-ExchangeOnline', 'Mail.Send',
+  'raw.githubusercontent.com', 'commits/<sha>/status', '*.vercel.app',
 ])
 const ADRESY = new Set([...PAGES.map((p) => p.path), '/api/shrnuti', '/api/business-case', '/llms.txt', '/robots.txt', '/sitemap.xml', '/studio'])
 
@@ -59,6 +60,11 @@ for (const dok of DOKUMENTY) {
       // vzor s výpustkou nebo hvězdičkou: stačí, že existuje soubor nebo text se stejným začátkem
       const zacatek = kod.split(/[…<>*]/)[0]
       if (zacatek.length >= 3 && !VSECHNY.some((f) => f.includes(zacatek)) && !TEXT_KODU.includes(zacatek)) hlas(`nic nezačíná na \`${zacatek}\``)
+      continue
+    }
+    // kotva části stránky (#demo): v kódu musí být prvek s tímto id
+    if (/^#[\w-]+$/.test(kod)) {
+      if (!TEXT_KODU.includes(`id="${kod.slice(1)}"`)) hlas(`na stránkách chybí kotva ${kod}`)
       continue
     }
     if (kod.startsWith('/') && !kod.includes('.')) {
