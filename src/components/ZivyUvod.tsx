@@ -5,7 +5,7 @@
 // Druhá část: řídicí panel plánovače (předpověď, pokrytí intervalů, záznam, zákoník práce, přání, provoz).
 // Všechna čísla i jména v animacích jsou ilustrační (smyšlená), panely to říkají. Tlačítko pro zastavení
 // obchod nechtěl (prosinec 2026); při nastavení „omezit pohyb“ v systému se ukázka nespustí vůbec.
-import { useEffect, useReducer, useSyncExternalStore } from 'react'
+import { type CSSProperties, useEffect, useReducer, useSyncExternalStore } from 'react'
 
 const MONO = "'IBM Plex Mono', Menlo, monospace"
 
@@ -146,6 +146,9 @@ export default function ZivyUvod() {
   }))
   const hotovoProcent = Math.round((naplanovano / CELKEM_SMEN) * 100) + '\u00a0%'
   const stav = pauza ? 'pozastaveno' : krokPlanu >= 42 ? 'plán hotový' : 'počítá'
+  // Telefon (bez čar ze sítě): postupně se rozsvítí jeden vstup a s malým zpožděním jeden výstup, asi každou sekundu
+  const vstupTed = pauza ? -1 : Math.floor(t / 9) % VSTUPY.length
+  const vystupTed = pauza ? -1 : Math.floor((t + 4) / 9) % VYSTUPY.length
 
   return (
     <>
@@ -210,8 +213,8 @@ export default function ZivyUvod() {
                 <div>
                   <h2 className="zv-nadpis-seznamu" style={{ color: '#006E99' }}>Vstupy</h2>
                   <ul className="zv-vstupy">
-                    {VSTUPY.map((v) => (
-                      <li key={v.nazev}>
+                    {VSTUPY.map((v, i) => (
+                      <li key={v.nazev} className={i === vstupTed ? 'zv-aktivni' : undefined} style={{ '--barva': v.barva } as CSSProperties}>
                         <div>
                           <strong><span aria-hidden="true" className="zv-tecka" style={{ background: v.barva }}></span>{v.nazev}</strong>
                           <span>{v.detail}</span>
@@ -262,7 +265,7 @@ export default function ZivyUvod() {
                   <h2 className="zv-nadpis-seznamu" style={{ color: '#C2410C' }}>Výstupy</h2>
                   <ul className="zv-vystupy">
                     {VYSTUPY.map((v, i) => (
-                      <li key={v.nazev}>
+                      <li key={v.nazev} className={i === vystupTed ? 'zv-aktivni' : undefined}>
                         <div>
                           <strong>{v.nazev}{i === 0 && <em>hotovo {hotovoProcent}</em>}</strong>
                           <span>{v.detail}</span>

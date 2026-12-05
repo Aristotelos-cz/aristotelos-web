@@ -149,11 +149,19 @@ export default function ZalohyDat({ cislo }: { cislo?: string }) {
               {prijima && <><Zamek trida="zl-zamek zl-zamek-1" /><Zamek trida="zl-zamek zl-zamek-2" /></>}
             </div>
 
+            {/* Telefon: rámečky jsou pod sebou, místo čar je mezi nimi svislý tok (na počítači skryté) */}
+            <span className={'zl-m zl-m1' + (hlavni === 'vypadek' ? ' zl-m-chyba' : krok === 0 ? ' zl-m-dolu' : '')} style={{ gridArea: 'm1', color: '#006E99' }}></span>
+            {[2, 3].map((l) => (
+              <span key={l} className={'zl-m' + (prijima ? ' zl-m-dolu' : hlavni === 'obnova' && l === 2 ? ' zl-m-nahoru' : '')} style={{ gridArea: 'm' + l, color: prijima ? '#FF6633' : '#0B6B52' }}>
+                {prijima && <Zamek trida="zl-m-zamek" />}
+              </span>
+            ))}
+
             {[2, 3].map((l) => {
               const [text, druh] = stavZalohy(l)
               return (
                 <div key={l} className={'zl-uzel zl-zaloha zl-' + druh + (krok === 2 ? ' zl-zvyraznit' : '')} style={{ gridArea: l === 2 ? 'd' : 'e' }}>
-                  <em>Lokalita {l} · Česko</em>
+                  <em>Lokalita {l}<span className="zl-zeme"> · Česko</span></em>
                   <strong>Šifrovaná záloha</strong>
                   <b className="zl-stav">{text}</b>
                 </div>

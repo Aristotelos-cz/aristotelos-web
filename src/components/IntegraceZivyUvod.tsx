@@ -169,6 +169,9 @@ export default function IntegraceZivyUvod() {
               </div>
             </div>
 
+            {/* Telefon: místo stromu svislý tok mezi API a kartami (vstup nahoru do API, výstup dolů) */}
+            <span className={'iz-svisle' + (p < 5 ? (a.smer === 'in' ? ' iz-svisle-nahoru' : ' iz-svisle-dolu') : '')} style={{ color: a.barva }} aria-hidden="true"></span>
+
             <svg className="iz-strom" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true">
               {VETVE.map((d, i) => (
                 <g key={d}>
@@ -205,6 +208,17 @@ export default function IntegraceZivyUvod() {
                 )
               })}
             </ul>
+
+            {/* Telefon: terminály v kartách se nevejdou, průběh aktivního systému je v jednom terminálu pod kartami */}
+            <div className="iz-terminal-m" aria-hidden="true" style={{ borderColor: a.barva }}>
+              <span className="iz-terminal-m-hlava"><span className="iz-tecka" style={{ background: a.barva }}></span>{a.nazev}</span>
+              {a.log.slice(0, Math.min(4, p + 1)).map((radek, r) => (
+                <span key={r} style={{ color: r === 0 ? '#FF8A5C' : radek.includes('✓') ? '#7BD3B8' : undefined }}>
+                  {radek}
+                  {p < 4 && r === Math.min(4, p + 1) - 1 && <span className="iz-kurzor">▌</span>}
+                </span>
+              ))}
+            </div>
 
             <div className="iz-dole" aria-hidden="true">
               <span className="iz-dole-cast">
